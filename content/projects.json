@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-27",
+  "generatedAt": "2026-11-28",
   "repos": [
     {
       "name": "stacks",
       "org": "stacksjs",
       "description": "Modern, performant, optimized for DX/AX. Develop powerful apps, clouds & framework-agnostic libraries, faster.",
-      "stars": 637,
+      "stars": 638,
       "url": "https://github.com/stacksjs/stacks",
       "tags": [
         "TypeScript",
@@ -16,9 +16,9 @@
         "Library",
         "Mobile"
       ],
-      "downloads": 90609,
+      "downloads": 93124,
       "pkg": "stacks",
-      "allDownloads": 12675083,
+      "allDownloads": 13023889,
       "pkgCount": 96
     },
     {
@@ -30,9 +30,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 206662,
+      "downloads": 203629,
       "pkg": "@stacksjs/dtsx",
-      "allDownloads": 570535,
+      "allDownloads": 580002,
       "pkgCount": 9
     },
     {
@@ -46,9 +46,9 @@
         "Bun",
         "Library"
       ],
-      "downloads": 91413,
+      "downloads": 96104,
       "pkg": "ts-spreadsheets",
-      "allDownloads": 91413,
+      "allDownloads": 96104,
       "pkgCount": 1
     },
     {
@@ -62,9 +62,9 @@
         "Bun",
         "Queue"
       ],
-      "downloads": 72877,
+      "downloads": 77873,
       "pkg": "@stacksjs/bun-queue",
-      "allDownloads": 72913,
+      "allDownloads": 77907,
       "pkgCount": 2
     },
     {
@@ -77,9 +77,9 @@
         "TypeScript",
         "Library"
       ],
-      "downloads": 93033,
+      "downloads": 97734,
       "pkg": "@stacksjs/tlsx",
-      "allDownloads": 93209,
+      "allDownloads": 97899,
       "pkgCount": 2
     },
     {
@@ -92,9 +92,9 @@
         "TypeScript",
         "Laravel"
       ],
-      "downloads": 140650,
+      "downloads": 144062,
       "pkg": "ts-collect",
-      "allDownloads": 140650,
+      "allDownloads": 144062,
       "pkgCount": 1
     },
     {
@@ -107,9 +107,9 @@
         "TypeScript",
         "Proxy"
       ],
-      "downloads": 387,
+      "downloads": 389,
       "pkg": "vite-plugin-local",
-      "allDownloads": 387,
+      "allDownloads": 389,
       "pkgCount": 1
     },
     {
@@ -124,9 +124,9 @@
         "CLI",
         "Proxy"
       ],
-      "downloads": 98382,
+      "downloads": 103209,
       "pkg": "@stacksjs/rpx",
-      "allDownloads": 101784,
+      "allDownloads": 106672,
       "pkgCount": 3
     },
     {
@@ -151,9 +151,9 @@
         "Bun",
         "Library"
       ],
-      "downloads": 160284,
+      "downloads": 164302,
       "pkg": "ts-rate-limiter",
-      "allDownloads": 160284,
+      "allDownloads": 164302,
       "pkgCount": 1
     },
     {
@@ -166,9 +166,9 @@
         "TypeScript",
         "Tunneling"
       ],
-      "downloads": 158583,
+      "downloads": 162331,
       "pkg": "localtunnels",
-      "allDownloads": 158583,
+      "allDownloads": 162331,
       "pkgCount": 1
     },
     {
@@ -184,9 +184,9 @@
         "CSS",
         "Templating"
       ],
-      "downloads": 439721,
+      "downloads": 439903,
       "pkg": "@stacksjs/stx",
-      "allDownloads": 9019049,
+      "allDownloads": 8985464,
       "pkgCount": 220
     },
     {
@@ -201,9 +201,9 @@
         "CLI",
         "Library"
       ],
-      "downloads": 207200,
+      "downloads": 207607,
       "pkg": "bun-git-hooks",
-      "allDownloads": 207200,
+      "allDownloads": 207607,
       "pkgCount": 1
     },
     {
@@ -218,9 +218,9 @@
         "Config",
         "Library"
       ],
-      "downloads": 423909,
+      "downloads": 425873,
       "pkg": "bunfig",
-      "allDownloads": 423909,
+      "allDownloads": 425873,
       "pkgCount": 1
     },
     {
@@ -244,9 +244,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 87009,
+      "downloads": 92271,
       "pkg": "ts-qr-codes",
-      "allDownloads": 87113,
+      "allDownloads": 92370,
       "pkgCount": 2
     },
     {
@@ -259,9 +259,9 @@
         "TypeScript",
         "Bun"
       ],
-      "downloads": 89981,
+      "downloads": 94847,
       "pkg": "very-happy-dom",
-      "allDownloads": 89981,
+      "allDownloads": 94847,
       "pkgCount": 1
     },
     {
@@ -274,9 +274,9 @@
         "TypeScript",
         "Bun"
       ],
-      "downloads": 773,
+      "downloads": 765,
       "pkg": "bun-plugin-unocss",
-      "allDownloads": 773,
+      "allDownloads": 765,
       "pkgCount": 1
     },
     {
@@ -289,9 +289,9 @@
         "TypeScript",
         "Bun"
       ],
-      "downloads": 346993,
+      "downloads": 349060,
       "pkg": "@stacksjs/bunpress",
-      "allDownloads": 348882,
+      "allDownloads": 351120,
       "pkgCount": 2
     },
     {
@@ -306,9 +306,9 @@
         "Library",
         "Zig"
       ],
-      "downloads": 409914,
+      "downloads": 412208,
       "pkg": "@stacksjs/clapp",
-      "allDownloads": 409914,
+      "allDownloads": 412208,
       "pkgCount": 1
     },
     {
@@ -321,9 +321,9 @@
         "TypeScript",
         "Bun"
       ],
-      "downloads": 3283,
+      "downloads": 3227,
       "pkg": "bun-plugin-dotenvx",
-      "allDownloads": 3283,
+      "allDownloads": 3227,
       "pkgCount": 1
     },
     {
@@ -336,9 +336,9 @@
         "TypeScript",
         "Vue"
       ],
-      "downloads": 18,
+      "downloads": 19,
       "pkg": "@stacksjs/table",
-      "allDownloads": 18,
+      "allDownloads": 19,
       "pkgCount": 1
     },
     {
@@ -354,9 +354,9 @@
         "Library",
         "Node"
       ],
-      "downloads": 122517,
+      "downloads": 126440,
       "pkg": "@stacksjs/ts-cache",
-      "allDownloads": 122517,
+      "allDownloads": 126440,
       "pkgCount": 1
     },
     {
@@ -368,9 +368,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 83360,
+      "downloads": 82827,
       "pkg": "ts-web-scraper",
-      "allDownloads": 83360,
+      "allDownloads": 82827,
       "pkgCount": 1
     },
     {
@@ -384,9 +384,9 @@
         "PHP",
         "Zig"
       ],
-      "downloads": 82273,
+      "downloads": 83594,
       "pkg": "@buddysh/buddy",
-      "allDownloads": 82273,
+      "allDownloads": 83594,
       "pkgCount": 1
     },
     {
@@ -400,9 +400,9 @@
         "Bun",
         "JavaScript"
       ],
-      "downloads": 195471,
+      "downloads": 198692,
       "pkg": "bun-query-builder",
-      "allDownloads": 195471,
+      "allDownloads": 198692,
       "pkgCount": 1
     },
     {
@@ -414,9 +414,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 347575,
+      "downloads": 349771,
       "pkg": "ts-images",
-      "allDownloads": 348293,
+      "allDownloads": 350432,
       "pkgCount": 2
     },
     {
@@ -431,9 +431,9 @@
         "CLI",
         "Testing"
       ],
-      "downloads": 96,
+      "downloads": 91,
       "pkg": "bun-ts-starter",
-      "allDownloads": 96,
+      "allDownloads": 91,
       "pkgCount": 1
     },
     {
@@ -454,9 +454,9 @@
         "TypeScript",
         "Bun"
       ],
-      "downloads": 95439,
+      "downloads": 100160,
       "pkg": "bun-plugin-auto-imports",
-      "allDownloads": 95439,
+      "allDownloads": 100160,
       "pkgCount": 1
     },
     {
@@ -471,6 +471,23 @@
       ]
     },
     {
+      "name": "ts-maps",
+      "org": "stacksjs",
+      "description": "Modern & lightweight TypeScript library for creating interactive vector maps.",
+      "stars": 11,
+      "url": "https://github.com/stacksjs/ts-maps",
+      "tags": [
+        "TypeScript",
+        "Library",
+        "React",
+        "Vue"
+      ],
+      "downloads": 29172,
+      "pkg": "ts-maps",
+      "allDownloads": 36478,
+      "pkgCount": 8
+    },
+    {
       "name": "vite-plugin-dotenvx",
       "org": "stacksjs",
       "description": "A Vite plugin to seamlessly work with with dotenvx.",
@@ -479,9 +496,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 895,
+      "downloads": 897,
       "pkg": "vite-plugin-dotenvx",
-      "allDownloads": 895,
+      "allDownloads": 897,
       "pkgCount": 1
     },
     {
@@ -494,9 +511,9 @@
         "TypeScript",
         "Zig"
       ],
-      "downloads": 326905,
+      "downloads": 328305,
       "pkg": "@stacksjs/bumpx",
-      "allDownloads": 328473,
+      "allDownloads": 329870,
       "pkgCount": 2
     },
     {
@@ -512,23 +529,6 @@
       ]
     },
     {
-      "name": "ts-maps",
-      "org": "stacksjs",
-      "description": "Modern & lightweight TypeScript library for creating interactive vector maps.",
-      "stars": 10,
-      "url": "https://github.com/stacksjs/ts-maps",
-      "tags": [
-        "TypeScript",
-        "Library",
-        "React",
-        "Vue"
-      ],
-      "downloads": 29796,
-      "pkg": "ts-maps",
-      "allDownloads": 38178,
-      "pkgCount": 8
-    },
-    {
       "name": "bun-router",
       "org": "stacksjs",
       "description": "A powerful yet lightweight router for your Bun server.",
@@ -539,9 +539,9 @@
         "Bun",
         "Laravel"
       ],
-      "downloads": 117682,
+      "downloads": 121716,
       "pkg": "@stacksjs/bun-router",
-      "allDownloads": 117682,
+      "allDownloads": 121716,
       "pkgCount": 1
     },
     {
@@ -564,9 +564,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 338940,
+      "downloads": 341799,
       "pkg": "@stacksjs/logsmith",
-      "allDownloads": 339424,
+      "allDownloads": 342287,
       "pkgCount": 2
     },
     {
@@ -579,9 +579,9 @@
         "TypeScript",
         "Library"
       ],
-      "downloads": 371,
+      "downloads": 368,
       "pkg": "@stacksjs/ts-datetime",
-      "allDownloads": 371,
+      "allDownloads": 368,
       "pkgCount": 1
     },
     {
@@ -611,9 +611,9 @@
         "CLI",
         "Library"
       ],
-      "downloads": 44049,
+      "downloads": 46806,
       "pkg": "@ts-audio/core",
-      "allDownloads": 263761,
+      "allDownloads": 280328,
       "pkgCount": 6
     },
     {
@@ -628,7 +628,7 @@
       ],
       "downloads": 393,
       "pkg": "ts-security",
-      "allDownloads": 1163,
+      "allDownloads": 1165,
       "pkgCount": 12
     },
     {
@@ -643,9 +643,9 @@
         "Library",
         "Node"
       ],
-      "downloads": 95214,
+      "downloads": 99877,
       "pkg": "ts-slug",
-      "allDownloads": 95214,
+      "allDownloads": 99877,
       "pkgCount": 1
     },
     {
@@ -680,9 +680,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 293799,
+      "downloads": 296846,
       "pkg": "ts-gif",
-      "allDownloads": 293799,
+      "allDownloads": 296846,
       "pkgCount": 1
     },
     {
@@ -696,9 +696,9 @@
         "CLI",
         "Library"
       ],
-      "downloads": 17,
+      "downloads": 18,
       "pkg": "@stacksjs/httx-dashboard",
-      "allDownloads": 68762,
+      "allDownloads": 71160,
       "pkgCount": 2
     },
     {
@@ -714,9 +714,9 @@
         "Library",
         "Testing"
       ],
-      "downloads": 422,
+      "downloads": 420,
       "pkg": "besting",
-      "allDownloads": 422,
+      "allDownloads": 420,
       "pkgCount": 1
     },
     {
@@ -728,9 +728,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 175551,
+      "downloads": 177290,
       "pkg": "better-dx",
-      "allDownloads": 175551,
+      "allDownloads": 177290,
       "pkgCount": 1
     },
     {
@@ -744,9 +744,9 @@
         "macOS",
         "Swift"
       ],
-      "downloads": 43,
+      "downloads": 47,
       "pkg": "hushapp",
-      "allDownloads": 43,
+      "allDownloads": 47,
       "pkgCount": 1
     },
     {
@@ -771,9 +771,9 @@
         "Bun",
         "Framework"
       ],
-      "downloads": 347550,
+      "downloads": 350472,
       "pkg": "@stacksjs/ts-css",
-      "allDownloads": 347550,
+      "allDownloads": 350472,
       "pkgCount": 1
     },
     {
@@ -785,9 +785,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 279413,
+      "downloads": 281913,
       "pkg": "ts-error-handling",
-      "allDownloads": 279413,
+      "allDownloads": 281913,
       "pkgCount": 1
     },
     {
@@ -800,9 +800,9 @@
         "TypeScript",
         "Library"
       ],
-      "downloads": 1345,
+      "downloads": 1337,
       "pkg": "ts-punycode",
-      "allDownloads": 1345,
+      "allDownloads": 1337,
       "pkgCount": 1
     },
     {
@@ -815,9 +815,9 @@
         "TypeScript",
         "Laravel"
       ],
-      "downloads": 201130,
+      "downloads": 205335,
       "pkg": "@stacksjs/ts-validation",
-      "allDownloads": 201130,
+      "allDownloads": 205335,
       "pkgCount": 1
     },
     {
@@ -829,9 +829,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 7345,
+      "downloads": 7141,
       "pkg": "ts-watches",
-      "allDownloads": 21948,
+      "allDownloads": 21274,
       "pkgCount": 3
     },
     {
@@ -845,9 +845,9 @@
         "Desktop",
         "Mobile"
       ],
-      "downloads": 18,
+      "downloads": 19,
       "pkg": "@stacksjs/vite-plugin-tauri",
-      "allDownloads": 18,
+      "allDownloads": 19,
       "pkgCount": 1
     },
     {
@@ -874,9 +874,9 @@
         "TypeScript",
         "Library"
       ],
-      "downloads": 364044,
+      "downloads": 366438,
       "pkg": "@stacksjs/clarity",
-      "allDownloads": 364044,
+      "allDownloads": 366438,
       "pkgCount": 1
     },
     {
@@ -909,9 +909,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 7646,
+      "downloads": 7510,
       "pkg": "ts-health",
-      "allDownloads": 7646,
+      "allDownloads": 7510,
       "pkgCount": 1
     },
     {
@@ -923,9 +923,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 285288,
+      "downloads": 287728,
       "pkg": "@stacksjs/ts-i18n",
-      "allDownloads": 285526,
+      "allDownloads": 287939,
       "pkgCount": 3
     },
     {
@@ -937,9 +937,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 66837,
+      "downloads": 72176,
       "pkg": "ts-medium-editor",
-      "allDownloads": 66837,
+      "allDownloads": 72176,
       "pkgCount": 1
     },
     {
@@ -951,9 +951,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 5516027,
+      "downloads": 5471695,
       "pkg": "@stacksjs/ts-webp",
-      "allDownloads": 5516027,
+      "allDownloads": 5471695,
       "pkgCount": 1
     },
     {
@@ -968,9 +968,9 @@
         "Database",
         "Library"
       ],
-      "downloads": 91,
+      "downloads": 85,
       "pkg": "ts-backups",
-      "allDownloads": 91,
+      "allDownloads": 85,
       "pkgCount": 1
     },
     {
@@ -983,9 +983,9 @@
         "TypeScript",
         "Library"
       ],
-      "downloads": 1341,
+      "downloads": 1331,
       "pkg": "ts-clone",
-      "allDownloads": 1341,
+      "allDownloads": 1331,
       "pkgCount": 1
     },
     {
@@ -998,9 +998,9 @@
         "TypeScript",
         "Library"
       ],
-      "downloads": 12086,
+      "downloads": 12258,
       "pkg": "ts-countries",
-      "allDownloads": 12086,
+      "allDownloads": 12258,
       "pkgCount": 1
     },
     {
@@ -1026,9 +1026,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 409,
+      "downloads": 410,
       "pkg": "ts-printers",
-      "allDownloads": 409,
+      "allDownloads": 410,
       "pkgCount": 1
     },
     {
@@ -1051,9 +1051,9 @@
         "TypeScript",
         "Library"
       ],
-      "downloads": 369,
+      "downloads": 374,
       "pkg": "ts-vat",
-      "allDownloads": 369,
+      "allDownloads": 374,
       "pkgCount": 1
     },
     {
@@ -1067,9 +1067,9 @@
         "CLI",
         "Library"
       ],
-      "downloads": 54294,
+      "downloads": 59910,
       "pkg": "ts-videos",
-      "allDownloads": 163464,
+      "allDownloads": 180369,
       "pkgCount": 4
     },
     {
@@ -1081,9 +1081,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 250683,
+      "downloads": 253527,
       "pkg": "@stacksjs/ts-xml",
-      "allDownloads": 250683,
+      "allDownloads": 253527,
       "pkgCount": 1
     },
     {
@@ -1126,9 +1126,9 @@
         "TypeScript",
         "Bun"
       ],
-      "downloads": 166926,
+      "downloads": 169795,
       "pkg": "dynamodb-tooling",
-      "allDownloads": 166926,
+      "allDownloads": 169795,
       "pkgCount": 1
     },
     {
@@ -1150,9 +1150,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 86226,
+      "downloads": 90974,
       "pkg": "@stacksjs/gitit",
-      "allDownloads": 86226,
+      "allDownloads": 90974,
       "pkgCount": 1
     },
     {
@@ -1167,9 +1167,9 @@
         "Library",
         "Linting"
       ],
-      "downloads": 182781,
+      "downloads": 184235,
       "pkg": "@stacksjs/gitlint",
-      "allDownloads": 182781,
+      "allDownloads": 184235,
       "pkgCount": 1
     },
     {
@@ -1192,9 +1192,9 @@
         "TypeScript",
         "Bun"
       ],
-      "downloads": 424143,
+      "downloads": 433336,
       "pkg": "ts-broadcasting",
-      "allDownloads": 424143,
+      "allDownloads": 433336,
       "pkgCount": 1
     },
     {
@@ -1207,9 +1207,9 @@
         "TypeScript",
         "Cloud"
       ],
-      "downloads": 570593,
+      "downloads": 590021,
       "pkg": "@stacksjs/ts-cloud",
-      "allDownloads": 1676867,
+      "allDownloads": 1736093,
       "pkgCount": 3
     },
     {
@@ -1232,9 +1232,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 369,
+      "downloads": 371,
       "pkg": "ts-inputs",
-      "allDownloads": 395,
+      "allDownloads": 398,
       "pkgCount": 2
     },
     {
@@ -1246,9 +1246,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 312345,
+      "downloads": 314802,
       "pkg": "ts-jpeg",
-      "allDownloads": 312345,
+      "allDownloads": 314802,
       "pkgCount": 1
     },
     {
@@ -1260,9 +1260,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 171962,
+      "downloads": 176146,
       "pkg": "@stacksjs/ts-md",
-      "allDownloads": 171962,
+      "allDownloads": 176146,
       "pkgCount": 1
     },
     {
@@ -1275,9 +1275,9 @@
         "TypeScript",
         "Library"
       ],
-      "downloads": 359,
+      "downloads": 360,
       "pkg": "ts-ndarray",
-      "allDownloads": 359,
+      "allDownloads": 360,
       "pkgCount": 1
     },
     {
@@ -1290,9 +1290,9 @@
         "TypeScript",
         "Library"
       ],
-      "downloads": 293277,
+      "downloads": 295732,
       "pkg": "@stacksjs/ts-png",
-      "allDownloads": 293277,
+      "allDownloads": 295732,
       "pkgCount": 1
     },
     {
@@ -1304,9 +1304,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 727,
+      "downloads": 714,
       "pkg": "ts-sftp",
-      "allDownloads": 727,
+      "allDownloads": 714,
       "pkgCount": 1
     },
     {
@@ -1318,9 +1318,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 285291,
+      "downloads": 287913,
       "pkg": "@stacksjs/ts-svg",
-      "allDownloads": 285291,
+      "allDownloads": 287913,
       "pkgCount": 1
     },
     {
@@ -1334,9 +1334,9 @@
         "CLI",
         "Library"
       ],
-      "downloads": 357913,
+      "downloads": 360168,
       "pkg": "ts-syntax-highlighter",
-      "allDownloads": 357913,
+      "allDownloads": 360168,
       "pkgCount": 1
     },
     {
@@ -1359,9 +1359,9 @@
         "TypeScript",
         "Components"
       ],
-      "downloads": 90426,
+      "downloads": 95774,
       "pkg": "ts-video-player",
-      "allDownloads": 90426,
+      "allDownloads": 95774,
       "pkgCount": 1
     },
     {
@@ -1437,9 +1437,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 31,
+      "downloads": 29,
       "pkg": "@stacksjs/ts-analytics",
-      "allDownloads": 9846,
+      "allDownloads": 9643,
       "pkgCount": 2
     },
     {
@@ -1451,9 +1451,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 96925,
+      "downloads": 101407,
       "pkg": "@stacksjs/ts-auth",
-      "allDownloads": 96925,
+      "allDownloads": 101407,
       "pkgCount": 1
     },
     {
@@ -1465,9 +1465,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 305149,
+      "downloads": 307533,
       "pkg": "@stacksjs/ts-avif",
-      "allDownloads": 305149,
+      "allDownloads": 307533,
       "pkgCount": 1
     },
     {
@@ -1479,9 +1479,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 288161,
+      "downloads": 290597,
       "pkg": "@stacksjs/ts-bmp",
-      "allDownloads": 288161,
+      "allDownloads": 290597,
       "pkgCount": 1
     },
     {
@@ -1493,9 +1493,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 1438,
+      "downloads": 1461,
       "pkg": "@ts-charts/charts",
-      "allDownloads": 645405,
+      "allDownloads": 692109,
       "pkgCount": 35
     },
     {
@@ -1517,9 +1517,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 199994,
+      "downloads": 203430,
       "pkg": "@stacksjs/ts-heic",
-      "allDownloads": 199994,
+      "allDownloads": 203430,
       "pkgCount": 1
     },
     {
@@ -1606,10 +1606,20 @@
         "TypeScript",
         "macOS"
       ],
-      "downloads": 1375,
+      "downloads": 1352,
       "pkg": "@stacksjs/launchpad",
-      "allDownloads": 1375,
+      "allDownloads": 1352,
       "pkgCount": 1
+    },
+    {
+      "name": "library",
+      "org": "stacksjs",
+      "description": "Kept - tasks, notes and shareable prompt libraries. Open source, on the web and the Mac.",
+      "stars": 1,
+      "url": "https://github.com/stacksjs/library",
+      "tags": [
+        "TypeScript"
+      ]
     },
     {
       "name": "php-spreadsheets",
@@ -1642,9 +1652,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 302,
+      "downloads": 306,
       "pkg": "ts-presentation",
-      "allDownloads": 302,
+      "allDownloads": 306,
       "pkgCount": 1
     },
     {
@@ -1656,9 +1666,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 278851,
+      "downloads": 281422,
       "pkg": "@stacksjs/ts-spell-check",
-      "allDownloads": 279554,
+      "allDownloads": 282125,
       "pkgCount": 3
     },
     {
@@ -1714,9 +1724,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 1586,
+      "downloads": 1602,
       "pkg": "cursio",
-      "allDownloads": 3241,
+      "allDownloads": 3272,
       "pkgCount": 2
     },
     {
@@ -1745,16 +1755,6 @@
       "description": "LessonStack: learn the Stacks framework. A Stacks app drawn from its Cursio academy.",
       "stars": 0,
       "url": "https://github.com/stacksjs/lessonstack",
-      "tags": [
-        "TypeScript"
-      ]
-    },
-    {
-      "name": "library",
-      "org": "stacksjs",
-      "description": "Kept - tasks, notes and shareable prompt libraries. Open source, on the web and the Mac.",
-      "stars": 0,
-      "url": "https://github.com/stacksjs/library",
       "tags": [
         "TypeScript"
       ]
@@ -1830,9 +1830,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 4145,
+      "downloads": 4142,
       "pkg": "ts-git-lfs",
-      "allDownloads": 4145,
+      "allDownloads": 4142,
       "pkgCount": 1
     },
     {
@@ -1844,9 +1844,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 985,
+      "downloads": 967,
       "pkg": "@stacksjs/ts-ssh",
-      "allDownloads": 985,
+      "allDownloads": 967,
       "pkgCount": 1
     },
     {
@@ -1858,9 +1858,9 @@
       "tags": [
         "Mobile"
       ],
-      "downloads": 1323,
+      "downloads": 1347,
       "pkg": "very-good-adblock",
-      "allDownloads": 1323,
+      "allDownloads": 1347,
       "pkgCount": 1
     },
     {
@@ -2311,9 +2311,9 @@
         "TypeScript",
         "Zig"
       ],
-      "downloads": 336456,
+      "downloads": 335739,
       "pkg": "ts-pantry",
-      "allDownloads": 336456,
+      "allDownloads": 335739,
       "pkgCount": 1
     },
     {
@@ -2339,9 +2339,9 @@
         "CLI",
         "Library"
       ],
-      "downloads": 82029,
+      "downloads": 86720,
       "pkg": "@stacksjs/mail",
-      "allDownloads": 82029,
+      "allDownloads": 86720,
       "pkgCount": 1
     },
     {
@@ -2363,9 +2363,9 @@
       "tags": [
         "TypeScript"
       ],
-      "downloads": 133605,
+      "downloads": 137220,
       "pkg": "@bughq/sdk",
-      "allDownloads": 141723,
+      "allDownloads": 145085,
       "pkgCount": 5
     },
     {
@@ -2401,9 +2401,9 @@
         "JavaScript",
         "TypeScript"
       ],
-      "downloads": 21493,
+      "downloads": 21312,
       "pkg": "@craft-native/ios",
-      "allDownloads": 429990,
+      "allDownloads": 430226,
       "pkgCount": 8
     },
     {
@@ -2450,7 +2450,7 @@
       "name": "openfarm.ing",
       "org": "theopenfarm",
       "description": "Autonomous drone scouting for farms.",
-      "stars": 3,
+      "stars": 2,
       "url": "https://github.com/theopenfarm/openfarm.ing",
       "tags": [
         "TypeScript"
