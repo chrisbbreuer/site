@@ -905,15 +905,14 @@ body.lightbox-open { overflow: hidden; }
   transition: opacity 0.5s ease;
 }
 .lightbox-stage .lb-full.is-shown { opacity: 1; }
-.lightbox-close {
+.lightbox-close,
+.lightbox-nav {
   position: absolute;
-  top: clamp(0.6rem, 2vw, 1.2rem);
-  right: clamp(0.6rem, 2vw, 1.2rem);
+  z-index: 2;
   width: 2.2rem;
   height: 2.2rem;
   display: grid;
   place-items: center;
-  font-size: 1.5rem;
   line-height: 1;
   color: var(--text-1);
   background: var(--bg);
@@ -921,7 +920,40 @@ body.lightbox-open { overflow: hidden; }
   border-radius: 999px;
   cursor: pointer;
 }
-.lightbox-close:hover { background: var(--bg-soft); }
+.lightbox-close {
+  top: clamp(0.6rem, 2vw, 1.2rem);
+  right: clamp(0.6rem, 2vw, 1.2rem);
+  font-size: 1.5rem;
+}
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+.lightbox-prev { left: clamp(0.6rem, 2vw, 1.2rem); }
+.lightbox-next { right: clamp(0.6rem, 2vw, 1.2rem); }
+.lightbox-close:hover,
+.lightbox-nav:hover { background: var(--bg-soft); border-color: var(--text-3); }
+.lightbox-nav[hidden],
+.lightbox-counter[hidden] { display: none; }
+.lightbox-counter {
+  position: absolute;
+  top: clamp(0.85rem, 2.2vw, 1.45rem);
+  left: clamp(0.75rem, 2.2vw, 1.4rem);
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .lightbox-nav {
+    top: auto;
+    bottom: clamp(0.75rem, 3vw, 1.25rem);
+    transform: none;
+  }
+}
 
 /* Where the photo was taken. Sized like the site's other meta text, and it
    arrives with the photo rather than after it, so opening one reads as a

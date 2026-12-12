@@ -20,10 +20,39 @@
   var baseImg = null // small/thumb layer, shown instantly
   var fullImg = null // large layer, fades in over the base once it loads
   var closeBtn = null
+  var prevBtn = null
+  var nextBtn = null
+  var counterEl = null
   var caption = null
   var stage = null
-  var lastFocus = null
+  var galleryItems = []
+  var currentIndex = -1
   var openRatio = 0 // width/height of the photo currently open
+  var loadSeq = 0 // monotonic token so stale image loads never overwrite current photo
+  var preloaded = {}
+  var touchStartX = 0
+  var touchStartY = 0
+  var touchActive = false
+
+  function isOpen() {
+    return Boolean(overlay && overlay.classList.contains('is-open'))
+  }
+
+  function step(delta) {
+    if (!galleryItems.length || currentIndex < 0) return
+    var nextIndex = (currentIndex + delta + galleryItems.length) % galleryItems.length
+    openAt(nextIndex, false)
+  }
+
+  function preloadAdjacent(index) {
+    if (galleryItems.length < 2) return
+    var nextItem = galleryItems[(index + 1) % galleryItems.length]
+    var nextFull = nextItem && nextItem.getAttribute('data-full')
+    if (!nextFull || preloaded[nextFull]) return
+    preloaded[nextFull] = true
+    var img = new Image()
+    img.src = nextFull
+  }
 
   function ensureOverlay() {
     if (overlay) return
@@ -31,7 +60,10 @@
     overlay.className = 'lightbox'
     overlay.setAttribute('role', 'dialog')
     overlay.setAttribute('aria-modal', 'true')
-    overlay.innerHTML = '<button class="lightbox-close" aria-label="Close">×</button>'
+    overlay.innerHTML = '<span class="lightbox-counter" aria-live="polite"></span>'
+      + '<button type="button" class="lightbox-close" aria-label="Close">×</button>'
+      + '<button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photograph">←</button>'
+      + '<button type="button" class="lightbox-nav lightbox-next" aria-label="Next photograph">→</button>'
       + '<figure class="lightbox-figure">'
       + '<span class="lightbox-stage"><img class="lb-base" alt=""><img class="lb-full" alt=""><span class="lb-spinner" aria-hidden="true"></span></span>'
       + '<figcaption class="lightbox-caption"></figcaption>'
@@ -42,11 +74,70 @@
     caption = overlay.querySelector('.lightbox-caption')
     stage = overlay.querySelector('.lightbox-stage')
     closeBtn = overlay.querySelector('.lightbox-close')
+    prevBtn = overlay.querySelector('.lightbox-prev')
+    nextBtn = overlay.querySelector('.lightbox-next')
+    counterEl = overlay.querySelector('.lightbox-counter')
+
+    prevBtn.addEventListener('click', function (e) {
+      e.stopPropagation()
+      step(-1)
+    })
+    nextBtn.addEventListener('click', function (e) {
+      e.stopPropagation()
+      step(1)
+    })
     overlay.addEventListener('click', function (e) {
       if (e.target === overlay || e.target === closeBtn || e.target === baseImg || e.target === fullImg || e.target === caption) close()
     })
+    overlay.addEventListener('touchstart', function (e) {
+      if (!isOpen() || !e.touches || e.touches.length !== 1) return
+      touchStartX = e.touches[0].clientX
+      touchStartY = e.touches[0].clientY
+      touchActive = true
+    }, { passive: true })
+    overlay.addEventListener('touchend', function (e) {
+      if (!touchActive || !isOpen() || !e.changedTouches || !e.changedTouches.length) return
+      touchActive = false
+      var dx = e.changedTouches[0].clientX - touchStartX
+      var dy = e.changedTouches[0].clientY - touchStartY
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        step(dx < 0 ? 1 : -1)
+      }
+    }, { passive: true })
+
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && overlay.classList.contains('is-open')) close()
+      if (!isOpen()) return
+      if (e.key === 'Escape') {
+        close()
+      }
+      else if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        step(1)
+      }
+      else if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        step(-1)
+      }
+      else if (e.key === 'Home' && galleryItems.length > 1) {
+        e.preventDefault()
+        openAt(0, false)
+      }
+      else if (e.key === 'End' && galleryItems.length > 1) {
+        e.preventDefault()
+        openAt(galleryItems.length - 1, false)
+      }
+      else if (e.key === 'Tab') {
+        var controls = [prevBtn, nextBtn, closeBtn].filter(function (btn) { return btn && !btn.hidden })
+        if (!controls.length) return
+        var idx = controls.indexOf(document.activeElement)
+        e.preventDefault()
+        if (e.shiftKey) {
+          controls[idx <= 0 ? controls.length - 1 : idx - 1].focus()
+        }
+        else {
+          controls[idx < 0 || idx >= controls.length - 1 ? 0 : idx + 1].focus()
+        }
+      }
     })
   }
 
@@ -62,7 +153,7 @@
    */
   function sizeStage() {
     if (!openRatio) return
-    var pad = window.innerWidth < 640 ? 16 : 48
+    var pad = window.innerWidth < 640 ? 16 : 64
     var maxW = Math.min(window.innerWidth - pad * 2, 1400)
     // Leaves room for the caption and the gap above it.
     var maxH = window.innerHeight * 0.78
@@ -72,7 +163,11 @@
     stage.style.height = Math.round(h) + 'px'
   }
 
-  function open(item) {
+  function openAt(index, focusClose) {
+    var item = galleryItems[index]
+    if (!item) return
+    currentIndex = index
+    var seq = ++loadSeq
     var full = item.getAttribute('data-full')
     var hash = item.getAttribute('data-hash')
     var alt = item.getAttribute('data-alt') || ''
@@ -80,9 +175,10 @@
     var pw = parseFloat(item.getAttribute('data-w')) || 4
     var ph = parseFloat(item.getAttribute('data-h')) || 3
     openRatio = pw / ph
-    lastFocus = item
     sizeStage()
     // Reset the large layer so it can crossfade in fresh for this photo.
+    fullImg.onload = null
+    fullImg.onerror = null
     fullImg.classList.remove('is-shown')
     fullImg.removeAttribute('src')
     // Describe the photo, to the page and to assistive tech. The base layer
@@ -92,11 +188,17 @@
     fullImg.alt = alt
     caption.textContent = alt
     caption.hidden = !alt
-    overlay.setAttribute('aria-label', alt || 'Photograph')
+    var multi = galleryItems.length > 1
+    prevBtn.hidden = !multi
+    nextBtn.hidden = !multi
+    counterEl.hidden = !multi
+    counterEl.textContent = multi ? (index + 1) + ' / ' + galleryItems.length : ''
+    overlay.setAttribute('aria-label', alt || 'Photograph ' + (index + 1) + ' of ' + galleryItems.length)
     // The full-size file is a megabyte or so, so say something is coming.
     // Removed on load, and on error too, so a failure does not spin forever.
     stage.classList.add('is-loading')
-    // Base layer: the SplatHash placeholder, upgraded to the decoded thumb, // shown instantly so there's always something on screen.
+    // Base layer: the SplatHash placeholder, upgraded to the decoded thumb,
+    // shown instantly so there's always something on screen.
     var baseSrc = ''
     if (hash && window.splatHashToDataURL) {
       try { baseSrc = window.splatHashToDataURL(hash) } catch (e) { /* best effort */ }
@@ -105,18 +207,24 @@
     if (baseSrc) baseImg.src = baseSrc
     overlay.classList.add('is-open')
     document.body.classList.add('lightbox-open')
-    closeBtn.focus()
+    if (focusClose !== false) closeBtn.focus()
     // Load the full-resolution image, then fade it in over the base rather than
     // swapping the source abruptly.
     if (full) {
       fullImg.onload = function () {
+        if (seq !== loadSeq) return
         stage.classList.remove('is-loading')
         // Defer one tick so the opacity:0 start state is painted first, then
         // the class flip transitions it in (setTimeout, not rAF, which some
         // browsers throttle for offscreen/background frames).
-        setTimeout(function () { fullImg.classList.add('is-shown') }, 20)
+        setTimeout(function () {
+          if (seq === loadSeq) fullImg.classList.add('is-shown')
+        }, 20)
+        preloadAdjacent(index)
       }
-      fullImg.onerror = function () { stage.classList.remove('is-loading') }
+      fullImg.onerror = function () {
+        if (seq === loadSeq) stage.classList.remove('is-loading')
+      }
       fullImg.src = full
     }
     else {
@@ -124,11 +232,24 @@
     }
   }
 
+  function open(item) {
+    var index = galleryItems.indexOf(item)
+    openAt(index >= 0 ? index : 0, true)
+  }
+
   function close() {
+    if (!overlay) return
+    loadSeq++
+    if (fullImg) {
+      fullImg.onload = null
+      fullImg.onerror = null
+    }
     overlay.classList.remove('is-open')
     document.body.classList.remove('lightbox-open')
     openRatio = 0
-    if (lastFocus) lastFocus.focus()
+    var target = galleryItems[currentIndex]
+    currentIndex = -1
+    if (target && target.isConnected) target.focus()
   }
 
   // Wrap-around masonry: one 5-column grid where the left three columns start
@@ -192,7 +313,9 @@
   window.__galleryLayout = layoutMasonry
 
   function initGallery() {
+    if (isOpen()) close()
     var items = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'))
+    galleryItems = items
     if (!items.length) return
     ensureOverlay()
 
@@ -225,6 +348,9 @@
   // timing vs. the content swap isn't guaranteed, so a MutationObserver is the
   // reliable trigger: whenever unwired gallery items appear in the DOM, init.
   window.addEventListener('stx:load', initGallery)
+  window.addEventListener('popstate', function () {
+    if (isOpen()) close()
+  })
   if (window.MutationObserver) {
     var queued = false
     var mo = new MutationObserver(function () {
