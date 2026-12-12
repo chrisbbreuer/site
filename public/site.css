@@ -28,6 +28,7 @@
 
 :root,
 :root[data-theme='light'] {
+  color-scheme: light;
   --bg: #fafafa;
   --bg-soft: #f0f0f0;
   --text-1: #111111;
@@ -77,7 +78,8 @@ body {
 a { color: var(--text-1); }
 
 a:focus-visible,
-button:focus-visible { outline: 2px solid var(--text-1); outline-offset: 4px; }
+button:focus-visible,
+[tabindex]:focus-visible { outline: 2px solid var(--text-1); outline-offset: 4px; }
 
 .skip-link {
   position: fixed;
@@ -135,6 +137,7 @@ button:focus-visible { outline: 2px solid var(--text-1); outline-offset: 4px; }
 }
 /* Round icon buttons at the end of the masthead: GitHub, then the theme toggle. */
 .icon-btn {
+  position: relative;
   border: 1px solid var(--divider);
   border-radius: 999px;
   background: transparent;
@@ -147,6 +150,13 @@ button:focus-visible { outline: 2px solid var(--text-1); outline-offset: 4px; }
   font-size: 13px;
   line-height: 1;
   padding: 0;
+}
+@media (pointer: coarse) {
+  .icon-btn::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
 }
 .icon-btn:hover { color: var(--text-1); border-color: var(--text-3); }
 a.icon-btn { text-decoration: none; }
@@ -225,7 +235,17 @@ main { padding: 3.5rem 0 2rem; }
   font-size: 0.8rem;
   color: var(--text-3);
 }
-.post-body { font-size: 1rem; line-height: 1.75; }
+/* Figures, grids, zoom and embeds come from @stacksjs/cms/article (styles
+   inlined by the post view); these custom properties tune them to the site. */
+.post-body {
+  font-size: 1rem;
+  line-height: 1.75;
+  --me-radius: 8px;
+  --me-gap: 6px;
+  --me-block-space: 1.8rem;
+  --me-caption-color: var(--text-3);
+  --me-zoom-backdrop: var(--bg);
+}
 .post-body h2,
 .post-body h3 { scroll-margin-top: 1.5rem; }
 .post-body h2 { margin: 2.2rem 0 0.75rem; font-size: 1.3rem; font-weight: 650; letter-spacing: -0.01em; }
@@ -261,15 +281,28 @@ main { padding: 3.5rem 0 2rem; }
   font-size: 0.88em;
 }
 .post-body img { max-width: 100%; height: auto; border-radius: 8px; }
-/* Figures, grids, zoom and embeds come from @stacksjs/cms/article (styles
-   inlined by the post view); these tune them to the site. */
-.post-body {
-  --me-radius: 8px;
-  --me-gap: 6px;
-  --me-block-space: 1.8rem;
-  --me-caption-color: var(--text-3);
-  --me-zoom-backdrop: var(--bg);
+.post-body hr {
+  border: 0;
+  border-top: 1px solid var(--divider);
+  margin: 2rem 0;
 }
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.4rem;
+  font-size: 0.88rem;
+}
+.post-body th,
+.post-body td {
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid var(--divider);
+}
+.post-body th {
+  font-weight: 600;
+  color: var(--text-1);
+}
+.post-body td { color: var(--text-2); }
 .post-body figcaption { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.01em; }
 .post-body blockquote {
   margin: 0 0 1.2rem;
@@ -1179,10 +1212,10 @@ body.lightbox-open { overflow: hidden; }
      bottom padding is the scroller's, so a scrollbar runs along the box's
      edge, as the HQ chart's does, not across the legend. */
   padding: 12px 0 0;
+  /* A year on its way (site.js swaps it in): the old graph stays, dimmed. */
+  transition: opacity 0.15s;
 }
 .gh-scroll { overflow-x: auto; overflow-y: hidden; padding: 0 16px 12px; }
-/* A year on its way (site.js swaps it in): the old graph stays, dimmed. */
-.gh-box { transition: opacity 0.15s; }
 .gh-contrib[aria-busy='true'] .gh-box { opacity: 0.5; }
 .gh-grid {
   position: relative;
@@ -1352,4 +1385,48 @@ body.lightbox-open { overflow: hidden; }
   border-radius: 4px;
   font-size: 0.88em;
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading-anchor,
+  .code-copy,
+  .proj-chip,
+  .gh-box {
+    transition: none;
+  }
+}
+
+/* ── Print ──────────────────────────────────────────────────────────────── */
+@media print {
+  :root,
+  :root[data-theme='dark'],
+  :root[data-theme='light'] {
+    --bg: #ffffff;
+    --bg-soft: #f5f5f5;
+    --text-1: #000000;
+    --text-2: #222222;
+    --text-3: #555555;
+    --divider: #cccccc;
+    --code-bg: #f5f5f5;
+  }
+  .skip-link,
+  .masthead nav,
+  .masthead .icon-btn,
+  .home-links,
+  .subscribe,
+  .comment-form,
+  .post-navigation,
+  .proj-filter,
+  .code-copy,
+  .heading-anchor,
+  .ridge-peaks,
+  .lightbox {
+    display: none !important;
+  }
+  body { font-size: 10.5pt; line-height: 1.55; }
+  main { padding: 1.5rem 0 1rem; }
+  .shell,
+  .post { max-width: 100%; padding: 0; }
+  h1, h2, h3 { break-after: avoid; }
+  pre, blockquote, figure, .entry-list li { break-inside: avoid; }
 }
