@@ -117,7 +117,11 @@ const totalLabel = compact(monthlyTotal)
   </p>
 
   <div class="proj-filter">
-    <input type="search" class="proj-search" placeholder="Filter by name or description" aria-label="Filter projects" autocomplete="off">
+    <div class="proj-search-row">
+      <input type="search" class="proj-search" placeholder="Filter by name or description (press /)" aria-label="Filter projects" autocomplete="off">
+      <span class="proj-status" role="status" aria-live="polite" hidden></span>
+      <button type="button" class="proj-reset" hidden>Reset</button>
+    </div>
     <div class="proj-facets">
       <div class="proj-chips" role="group" aria-label="Filter by tag">
         <button type="button" class="is-active proj-chip" data-tag="" aria-pressed="true">All tags</button>
@@ -140,7 +144,7 @@ const totalLabel = compact(monthlyTotal)
       @foreach (highlights as repo)
         <li>
           <span class="entry-name"><a href="{{ repo.url }}">{{ repo.org }}/{{ repo.name }}</a></span>
-          <span class="entry-desc">{{ repo.description }} <span class="entry-meta">{{ repo.starLabel }}</span></span>
+          <span class="entry-desc">{{ repo.description }}@if (repo.starLabel) <span class="entry-meta">{{ repo.starLabel }}</span>@endif</span>
         </li>
       @endforeach
     </ul>
@@ -158,7 +162,7 @@ const totalLabel = compact(monthlyTotal)
         @foreach (group.repos as repo)
           <li data-org="{{ repo.org }}" data-text="{{ repo.filterText }}" data-tags="{{ repo.tags.join(' ') }}">
             <span class="entry-name"><a href="{{ repo.url }}">{{ repo.name }}</a></span>
-            <span class="entry-desc">{{ repo.description }} <span class="entry-meta">{{ repo.starLabel }}</span></span>
+            <span class="entry-desc">{{ repo.description }}@if (repo.starLabel) <span class="entry-meta">{{ repo.starLabel }}</span>@endif</span>
           </li>
         @endforeach
       </ul>

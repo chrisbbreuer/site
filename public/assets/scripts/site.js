@@ -33,14 +33,51 @@
     if (!bar || bar.__wired) return
     bar.__wired = true
     var search = bar.querySelector('.proj-search')
+    var status = bar.querySelector('.proj-status')
+    var resetBtn = bar.querySelector('.proj-reset')
     var items = Array.prototype.slice.call(document.querySelectorAll('.proj-group .entry-list li'))
     var groups = Array.prototype.slice.call(document.querySelectorAll('.proj-group'))
     var highlights = document.querySelector('.proj-highlights')
     var empty = document.querySelector('.proj-empty')
+    var totalCount = items.length
     var activeOrg = ''
     var activeTag = ''
 
-    function apply() {
+    function syncChips(attr, value) {
+      var selector = attr === 'data-tag' ? '.proj-chip[data-tag]' : '.proj-chip[data-org]'
+      var chips = Array.prototype.slice.call(bar.querySelectorAll(selector))
+      var matched = false
+      chips.forEach(function (c) {
+        var isMatch = (c.getAttribute(attr) || '') === value
+        if (isMatch) matched = true
+        c.classList.toggle('is-active', isMatch)
+        c.setAttribute('aria-pressed', isMatch ? 'true' : 'false')
+      })
+      if (!matched && chips[0]) {
+        chips[0].classList.add('is-active')
+        chips[0].setAttribute('aria-pressed', 'true')
+        return ''
+      }
+      return value
+    }
+
+    function syncUrl(q) {
+      if (!window.URLSearchParams || !history.replaceState) return
+      var params = new URLSearchParams(location.search)
+      if (q) params.set('q', q)
+      else params.delete('q')
+      if (activeTag) params.set('tag', activeTag)
+      else params.delete('tag')
+      if (activeOrg) params.set('org', activeOrg)
+      else params.delete('org')
+      var qs = params.toString()
+      var next = location.pathname + (qs ? '?' + qs : '') + location.hash
+      if (next !== location.pathname + location.search + location.hash) {
+        history.replaceState(history.state, '', next)
+      }
+    }
+
+    function apply(updateUrl) {
       var q = (search.value || '').trim().toLowerCase()
       var filtering = q !== '' || activeOrg !== '' || activeTag !== ''
       if (highlights) highlights.hidden = filtering
@@ -57,6 +94,25 @@
         g.hidden = !g.querySelector('.entry-list li:not([hidden])')
       })
       if (empty) empty.hidden = !filtering || shown !== 0
+      if (status) {
+        status.hidden = !filtering
+        status.textContent = filtering
+          ? shown + ' of ' + totalCount + (shown === 1 ? ' repo' : ' repos')
+          : ''
+      }
+      if (resetBtn) resetBtn.hidden = !filtering
+      if (updateUrl !== false) syncUrl(q)
+    }
+
+    // Restore filter state from URL query params (?q=, ?tag=, ?org=).
+    if (window.URLSearchParams) {
+      var initial = new URLSearchParams(location.search)
+      var iq = initial.get('q') || ''
+      var itag = initial.get('tag') || ''
+      var iorg = initial.get('org') || ''
+      if (iq) search.value = iq
+      if (itag) activeTag = syncChips('data-tag', itag)
+      if (iorg) activeOrg = syncChips('data-org', iorg)
     }
 
     // Each chip group (tags, orgs) is single-select; clicking one clears its
@@ -70,12 +126,154 @@
           chip.setAttribute('aria-pressed', 'true')
           if (chip.hasAttribute('data-tag')) activeTag = chip.getAttribute('data-tag') || ''
           else activeOrg = chip.getAttribute('data-org') || ''
-          apply()
+          apply(true)
         })
       })
     })
-    search.addEventListener('input', apply)
-    apply()
+    search.addEventListener('input', function () { apply(true) })
+    search.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && search.value) {
+        e.preventDefault()
+        search.value = ''
+        apply(true)
+      }
+    })
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        search.value = ''
+        activeTag = syncChips('data-tag', '')
+        activeOrg = syncChips('data-org', '')
+        apply(true)
+        search.focus()
+      })
+    }
+    apply(false)
+  }
+
+  // Pressing `/` on /projects focuses the search box unless typing elsewhere.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return
+    var tag = document.activeElement && document.activeElement.tagName
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement && document.activeElement.isContentEditable)) return
+    var search = document.querySelector('.proj-search')
+    if (!search) return
+    e.preventDefault()
+    search.focus()
+  })
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text)
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var area = document.createElement('textarea')
+        area.value = text
+        area.setAttribute('readonly', '')
+        area.style.position = 'fixed'
+        area.style.opacity = '0'
+        document.body.appendChild(area)
+        area.select()
+        document.execCommand('copy')
+        document.body.removeChild(area)
+        resolve()
+      }
+      catch (err) {
+        reject(err)
+      }
+    })
+  }
+
+  function initCodeCopy() {
+    var blocks = document.querySelectorAll('.snippet, .post-body pre')
+    for (var i = 0; i < blocks.length; i++) {
+      var pre = blocks[i]
+      if (pre.getAttribute('data-copy-wired')) continue
+      var code = pre.querySelector('code')
+      if (!code) continue
+      pre.setAttribute('data-copy-wired', '1')
+      pre.classList.add('has-copy')
+      var btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'code-copy'
+      btn.textContent = 'Copy'
+      btn.setAttribute('aria-label', 'Copy code to clipboard')
+      ;(function (button, codeEl) {
+        var timer = null
+        button.addEventListener('click', function () {
+          var text = codeEl.textContent || ''
+          copyText(text).then(function () {
+            button.textContent = 'Copied'
+            button.setAttribute('aria-label', 'Copied to clipboard')
+            clearTimeout(timer)
+            timer = setTimeout(function () {
+              button.textContent = 'Copy'
+              button.setAttribute('aria-label', 'Copy code to clipboard')
+            }, 1800)
+          }).catch(function () {})
+        })
+      })(btn, code)
+      pre.appendChild(btn)
+    }
+  }
+
+  function initHeadingAnchors() {
+    var headings = document.querySelectorAll('.post-body h2[id], .post-body h3[id]')
+    for (var i = 0; i < headings.length; i++) {
+      var heading = headings[i]
+      if (heading.getAttribute('data-anchor-wired')) continue
+      var id = heading.getAttribute('id')
+      if (!id) continue
+      heading.setAttribute('data-anchor-wired', '1')
+      var link = document.createElement('a')
+      link.className = 'heading-anchor'
+      link.href = '#' + encodeURIComponent(id)
+      link.textContent = '#'
+      link.setAttribute('aria-label', 'Link to section: ' + (heading.textContent || '').trim())
+      heading.appendChild(link)
+    }
+  }
+
+  function initCommentForm() {
+    var form = document.querySelector('.comment-form')
+    if (!form || form.__commentWired) return
+    form.__commentWired = true
+    var submit = form.querySelector('button[type="submit"]')
+    var submitLabel = submit ? submit.textContent : 'Post comment'
+    var body = form.querySelector('textarea[name="body"]')
+    var maxLen = body ? Number(body.getAttribute('maxlength')) || 3000 : 3000
+
+    if (body) {
+      var counter = document.createElement('span')
+      counter.className = 'comment-count'
+      counter.setAttribute('aria-live', 'polite')
+      counter.hidden = true
+      var actions = form.querySelector('.comment-actions')
+      if (actions) actions.appendChild(counter)
+      body.addEventListener('input', function () {
+        var remaining = maxLen - body.value.length
+        if (remaining <= 600) {
+          counter.hidden = false
+          counter.textContent = remaining + ' left'
+        }
+        else {
+          counter.hidden = true
+        }
+      })
+    }
+
+    form.addEventListener('submit', function () {
+      if (submit) {
+        submit.disabled = true
+        submit.textContent = 'Posting...'
+      }
+    })
+    window.addEventListener('pageshow', function () {
+      if (submit) {
+        submit.disabled = false
+        submit.textContent = submitLabel
+      }
+    })
   }
 
   // Pages already requested this visit (the router keeps the responses).
@@ -204,37 +402,63 @@
     }
     graph.setAttribute('aria-busy', 'true')
     var request = ++yearRequest
+    var wasFocused = document.activeElement === link
     yearPage(href).then(function (html) {
       if (request !== yearRequest) return
       var next = new DOMParser().parseFromString(html, 'text/html').querySelector('.gh-contrib')
       if (!next || !graph.isConnected) throw new Error('no graph')
-      graph.replaceWith(document.adoptNode(next))
+      var adopted = document.adoptNode(next)
+      graph.replaceWith(adopted)
       scrollGraphsToLatest()
       history.replaceState(history.state, '', href)
+      if (wasFocused) {
+        var current = adopted.querySelector('.gh-years a[aria-current="true"]')
+        if (current) current.focus()
+      }
     }).catch(function () {
       if (request === yearRequest) location.href = href
     })
   })
 
+  var lastWarmedPath = ''
+
   function init() {
     updateNav()
     initProjectFilter()
+    initCodeCopy()
+    initHeadingAnchors()
+    initCommentForm()
     loadHqCharts()
     syncPlayers()
     scrollGraphsToLatest()
-    scheduleWarm()
+    if (lastWarmedPath !== location.pathname) {
+      lastWarmedPath = location.pathname
+      scheduleWarm()
+    }
   }
   window.__siteChromeInit = init
 
-  if (document.readyState !== 'loading') init()
-  else document.addEventListener('DOMContentLoaded', init)
-  window.addEventListener('stx:load', init)
-  if (window.MutationObserver) {
+  function observeMain() {
+    if (!window.MutationObserver) return
+    var target = document.getElementById('main-content') || document.body
+    if (!target) return
     var queued = false
     new MutationObserver(function () {
       if (queued) return
       queued = true
       setTimeout(function () { queued = false; init() }, 0)
-    }).observe(document.documentElement, { childList: true, subtree: true })
+    }).observe(target, { childList: true, subtree: true })
   }
+
+  if (document.readyState !== 'loading') {
+    init()
+    observeMain()
+  }
+  else {
+    document.addEventListener('DOMContentLoaded', function () {
+      init()
+      observeMain()
+    })
+  }
+  window.addEventListener('stx:load', init)
 })()
