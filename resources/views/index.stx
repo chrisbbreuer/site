@@ -4,7 +4,7 @@ const { blogPosts } = require(path.join(process.cwd(), 'resources/utils/blog-pos
 const { homeEvents } = require(path.join(process.cwd(), 'resources/utils/events.ts'))
 const { featuredMacApps, featuredLibraries } = require(path.join(process.cwd(), 'resources/utils/portfolio.ts'))
 
-const title = 'Chris Breuer - Software engineer, founder & ultra runner'
+const title = 'Chris Breuer - Software engineer, founder & trail runner'
 const description = 'Chris Breuer builds Stacks, open-source TypeScript libraries, and Mac apps including SystemCleaner, Scout, Hush, and Uplink. He writes about software and skyrunning.'
 const activeNav = ''
 const pagePath = '/'
@@ -19,7 +19,7 @@ const posts = blogPosts()
 @layout('layouts/site')
 
 @section('content')
-  <h1 class="page-title">Software engineer, <br class="title-break">founder, ultra runner.</h1>
+  <h1 class="page-title">Software engineer, <br class="title-break">founder, trail runner.</h1>
   <p class="home-lead page-lead">I build open-source tools and apps. I write about software, skyrunning, and life with Mo, my Kangal.</p>
   <div class="home-links">
     <a href="/blog">Read the blog <span aria-hidden="true">→</span></a>

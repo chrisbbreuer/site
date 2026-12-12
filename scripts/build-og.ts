@@ -23,7 +23,7 @@ const cards: Card[] = [
     slug: 'home',
     path: '~',
     title: 'Chris Breuer',
-    desc: 'Software engineer, founder of Stacks, ultra runner. Building Mac apps, open-source TypeScript tools, and running long days in the mountains.',
+    desc: 'Software engineer, founder of Stacks, trail runner. Building Mac apps, open-source TypeScript tools, and running long days in the mountains.',
   },
   {
     slug: 'about',

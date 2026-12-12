@@ -3,7 +3,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const title = 'About - Chris Breuer'
-const description = 'I\'m Chris Breuer, a software engineer obsessed with developer and agentic tooling, and an ultra runner. Building Stacks, HQ.training and Wildloop. Based in Los Angeles.'
+const description = 'I\'m Chris Breuer, a software engineer obsessed with developer and agentic tooling, and a trail runner. Building Stacks, HQ.training and Wildloop. Based in Los Angeles.'
 const activeNav = 'about'
 const pagePath = '/about'
 
