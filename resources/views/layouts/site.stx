@@ -46,17 +46,27 @@ const description = 'Chris Breuer builds developer tooling and skyruns long days
 const activeNav = ''
 const siteUrl = 'https://chrisbreuer.me'
 // pagePath comes from the page's server script; guard for pages that omit it.
-const canonicalUrl = `${siteUrl}${typeof pagePath === 'string' ? pagePath : ''}`
-// Per-page OG card, derived from the path. Blog posts fall back to the blog
-// card; anything unmapped uses the home card.
-const ogSlugs = ['about', 'apps', 'goals', 'projects', 'uses', 'blog']
-const ogSeg = typeof pagePath === 'string' && pagePath !== '/' ? pagePath.split('/')[1] : 'home'
+const currentPath = typeof pagePath === 'string' ? pagePath : ''
+const canonicalUrl = `${siteUrl}${currentPath}`
+// Optional noindex flag for 404 / missing dynamic views (never declared as const
+// here so page scripts can define `const noIndex = true` without shadowing).
+const isNoIndex = typeof noIndex !== 'undefined' && Boolean(noIndex)
+
+// Per-page OG card, derived from the path. `/` uses `home`, while `/home` (the
+// Home programming language page) uses `home-lang` so the two never collide.
+// Blog posts get their own card by slug and fall back to the blog card.
+const ogSlugs = ['about', 'apps', 'goals', 'projects', 'uses', 'blog', 'wip', 'stacks', 'home-lang']
+const ogSeg = !currentPath || currentPath === '/'
+  ? 'home'
+  : currentPath === '/home'
+    ? 'home-lang'
+    : currentPath.split('/')[1]
 
 // A post gets its own card, named for its slug, and falls back to the generic
 // blog one when that card has not been generated yet. A card with the post's
 // own title on it is the difference between a share that says what was
 // written and one that says "Blog".
-const postSlug = typeof pagePath === 'string' && pagePath.startsWith('/blog/') ? pagePath.slice('/blog/'.length) : ''
+const postSlug = currentPath.startsWith('/blog/') ? currentPath.slice('/blog/'.length) : ''
 const postCard = postSlug ? `blog-${postSlug}` : ''
 const ogCard = postCard && fs.existsSync(path.join(process.cwd(), 'public/images/og', `${postCard}.jpg`))
   ? postCard
@@ -71,6 +81,64 @@ const ogImage = `${siteUrl}/images/og/${ogCard}.jpg`
 const ogArticleValue = typeof ogArticle === 'undefined' ? null : ogArticle
 const ogType = ogArticleValue && typeof ogArticleValue === 'object' ? 'article' : 'website'
 const ogPublished = ogType === 'article' ? String(ogArticleValue.published || '') : ''
+
+// Structured data (JSON-LD): Person + WebSite on the homepage, BlogPosting on
+// articles. Escapes `<` so no title or excerpt can ever break out of <script>.
+function safeJsonLd(value) {
+  return JSON.stringify(value).replace(/</g, '\\u003c')
+}
+
+let jsonLd = ''
+if (!isNoIndex && currentPath === '/') {
+  jsonLd = safeJsonLd({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        'name': 'Chris Breuer',
+        'url': siteUrl,
+        'image': `${siteUrl}/images/chris.jpg`,
+        'jobTitle': 'Software Engineer & Founder',
+        'sameAs': [
+          'https://github.com/chrisbbreuer',
+          'https://bsky.app/profile/chrisbreuer.me',
+          'https://www.instagram.com/somebuddyspecial/',
+          'https://www.linkedin.com/in/%F0%9F%8C%B1-chris-breuer-33231765/',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        'name': 'Chris Breuer',
+        'url': siteUrl,
+        'description': description,
+      },
+    ],
+  })
+}
+else if (!isNoIndex && ogType === 'article') {
+  const articleLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    'headline': String(ogArticleValue.title || title),
+    'description': description,
+    'image': ogImage,
+    'url': canonicalUrl,
+    'mainEntityOfPage': { '@type': 'WebPage', '@id': canonicalUrl },
+    'author': {
+      '@type': 'Person',
+      'name': String(ogArticleValue.author || 'Chris Breuer'),
+      'url': siteUrl,
+    },
+    'publisher': {
+      '@type': 'Person',
+      'name': 'Chris Breuer',
+      'url': siteUrl,
+    },
+  }
+  if (ogPublished) articleLd.datePublished = ogPublished
+  if (typeof ogArticleValue.words === 'number' && ogArticleValue.words > 0) articleLd.wordCount = ogArticleValue.words
+  jsonLd = safeJsonLd(articleLd)
+}
 </script>
 
 <!DOCTYPE html>
@@ -78,9 +146,16 @@ const ogPublished = ogType === 'article' ? String(ogArticleValue.published || ''
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
-  <link rel="canonical" href="{{ canonicalUrl }}">
+  @if (isNoIndex)
+    <meta name="robots" content="noindex, nofollow">
+  @else
+    <link rel="canonical" href="{{ canonicalUrl }}">
+  @endif
+  <link rel="alternate" type="application/rss+xml" title="Chris Breuer" href="/blog/feed.xml">
   <meta property="og:type" content="{{ ogType }}">
   <meta property="og:url" content="{{ canonicalUrl }}">
   <meta property="og:site_name" content="Chris Breuer">
@@ -89,16 +164,21 @@ const ogPublished = ogType === 'article' ? String(ogArticleValue.published || ''
   <meta property="og:image" content="{{ ogImage }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ title }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@chrisbbreuer">
   <meta name="twitter:creator" content="@chrisbbreuer">
   <meta name="twitter:title" content="{{ title }}">
   <meta name="twitter:description" content="{{ description }}">
   <meta name="twitter:image" content="{{ ogImage }}">
+  <meta name="twitter:image:alt" content="{{ title }}">
   @if (ogPublished)
     <meta property="article:published_time" content="{{ ogPublished }}">
     <meta property="article:author" content="Chris Breuer">
     <meta name="author" content="Chris Breuer">
+  @endif
+  @if (jsonLd)
+    <script type="application/ld+json">{!! jsonLd !!}</script>
   @endif
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -124,13 +204,11 @@ const ogPublished = ogType === 'article' ? String(ogArticleValue.published || ''
   <!-- These load on every page so their `stx:load` listeners survive SPA
        navigation (the router doesn't execute page-pushed <script> tags on
        client-side nav, and a pushed one lands outside its container besides).
-       Each no-ops on the pages that have nothing for it to do. subscribe.js
-       is here rather than pushed by / and /blog for exactly that reason: when
-       it was pushed, navigating to either page from inside the site left the
-       form unenhanced, posting natively to a page of JSON. -->
-  <script src="{{ asset('/assets/scripts/site.js') }}"></script>
-  <script src="{{ asset('/assets/scripts/splathash.js') }}"></script>
-  <script src="{{ asset('/assets/scripts/gallery.js') }}"></script>
+       Each no-ops on the pages that have nothing for it to do. All four are
+       deferred so HTML parsing never blocks while keeping execution order. -->
+  <script src="{{ asset('/assets/scripts/site.js') }}" defer></script>
+  <script src="{{ asset('/assets/scripts/splathash.js') }}" defer></script>
+  <script src="{{ asset('/assets/scripts/gallery.js') }}" defer></script>
   <script src="{{ asset('/assets/scripts/subscribe.js') }}" defer></script>
   @stack('scripts')
 </body>

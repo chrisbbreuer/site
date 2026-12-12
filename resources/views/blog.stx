@@ -15,10 +15,6 @@ const posts = blogPosts()
 
 @layout('layouts/site')
 
-@push('head')
-  <link rel="alternate" type="application/rss+xml" title="Chris Breuer" href="/blog/feed.xml">
-@endpush
-
 @section('content')
   <h1 class="page-title">Writing</h1>
   <p class="page-lead">
@@ -26,7 +22,7 @@ const posts = blogPosts()
   </p>
 
   @if (posts.length > 0)
-    <ul class="post-list post-index">
+    <ul class="post-index post-list">
       @foreach (posts as post)
         <li>
           <a href="/blog/{{ post.slug }}">

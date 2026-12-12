@@ -170,7 +170,7 @@ const elsewhere = [
     </div>
 
     <aside class="portrait-col">
-      <img src="/images/chris.jpg" alt="Chris Breuer" width="480" height="480">
+      <img src="/images/chris.jpg" alt="Chris Breuer" width="400" height="400" decoding="async">
       <p class="portrait-note">Los Angeles based. Usually on a trail with the dog when I'm not at the keyboard.</p>
     </aside>
 

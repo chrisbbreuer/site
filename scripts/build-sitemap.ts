@@ -13,6 +13,7 @@
  * Also runs on every deploy (see `preStart` in config/cloud.ts), so the shipped
  * file matches the pages that actually shipped.
  */
+import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import process from 'node:process'
@@ -23,6 +24,24 @@ const root = join(import.meta.dir, '..')
 interface Entry { loc: string, lastmod: string, priority: string }
 
 const iso = (d: Date) => d.toISOString().slice(0, 10)
+const hasGit = existsSync(join(root, '.git'))
+
+/** Last commit date for a file when `.git` is present, falling back to mtime on deployed boxes. */
+function fileLastMod(relPath: string, absPath: string): string {
+  if (hasGit) {
+    try {
+      const committed = execFileSync('git', ['log', '-1', '--format=%cs', '--', relPath], {
+        cwd: root,
+        encoding: 'utf-8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim()
+      if (/^\d{4}-\d{2}-\d{2}$/.test(committed))
+        return committed
+    }
+    catch {}
+  }
+  return iso(statSync(absPath).mtime)
+}
 
 const entries: Entry[] = []
 
@@ -36,7 +55,7 @@ for (const file of readdirSync(viewsDir)) {
   const path = name === 'index' ? '/' : `/${name}`
   entries.push({
     loc: `${SITE}${path}`,
-    lastmod: iso(statSync(join(viewsDir, file)).mtime),
+    lastmod: fileLastMod(`resources/views/${file}`, join(viewsDir, file)),
     priority: path === '/' ? '1.0' : '0.8',
   })
 }

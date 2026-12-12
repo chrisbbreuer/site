@@ -21,13 +21,15 @@ let post = null
 if (slug && fs.existsSync(file)) {
   const raw = fs.readFileSync(file, 'utf-8')
   const { data, html } = parseMarkdownWithFrontmatter(raw)
+  const stats = readingStats(raw)
   post = {
     title: data.title || slug,
     date: typeof data.date === 'string' ? data.date : '',
     excerpt: data.excerpt || data.description || '',
     author: data.author || 'Chris Breuer',
     html: renderPostHtml(html),
-    stats: readingStats(raw).label,
+    stats: stats.label,
+    words: stats.words,
   }
   post.longDate = post.date ? longPostDate(post.date) : ''
 }
@@ -64,9 +66,12 @@ const title = post ? `${post.title} - Chris Breuer` : 'Not found - Chris Breuer'
 const description = post ? (post.excerpt || `${post.title}, by Chris Breuer`) : 'Post not found.'
 const activeNav = 'blog'
 const pagePath = `/blog/${slug}`
+const noIndex = !post
 // Tells the layout this page is an article rather than a page, and hands it
-// the date the crawlers that care about freshness read.
-const ogArticle = post && post.date ? { published: post.date } : null
+// the metadata crawlers and JSON-LD structured data use.
+const ogArticle = post && post.date
+  ? { published: post.date, title: post.title, author: post.author, words: post.words }
+  : null
 </script>
 
 @layout('layouts/site')
@@ -91,7 +96,7 @@ const ogArticle = post && post.date ? { published: post.date } : null
           <p class="post-meta">{{ post.author }} · <time datetime="{{ post.date }}">{{ post.longDate }}</time> · {{ post.stats }}</p>
         @endif
       </header>
-      <div class="prose post-body">
+      <div class="post-body prose">
         {!! post.html !!}
       </div>
 
@@ -134,10 +139,10 @@ const ogArticle = post && post.date ? { published: post.date } : null
             <p class="comment-empty">No comments yet. Say something.</p>
           @endif
 
-          <form class="comment-form" id="respond" action="/api/blog/{{ slug }}/comments" method="POST">
+          <form class="comment-form" id="respond" action="/api/blog/{{ slug }}/comments" method="POST"@if (commentError) aria-describedby="comment-error"@endif>
             <h3>Leave a comment</h3>
             @if (commentError)
-              <p class="comment-note is-error" role="alert">{{ commentError }}</p>
+              <p class="comment-note is-error" id="comment-error" role="alert">{{ commentError }}</p>
             @endif
             <div class="comment-fields">
               <label>

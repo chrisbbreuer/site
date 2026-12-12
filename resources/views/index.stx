@@ -18,10 +18,6 @@ const posts = blogPosts()
 
 @layout('layouts/site')
 
-@push('head')
-  <link rel="alternate" type="application/rss+xml" title="Chris Breuer" href="/blog/feed.xml">
-@endpush
-
 @section('content')
   <h1 class="page-title">Software engineer, <br class="title-break">founder, ultra runner.</h1>
   <p class="home-lead page-lead">I build open-source tools and apps. I write about software, skyrunning, and life with Mo, my Kangal.</p>
