@@ -102,7 +102,9 @@ export type CommentProblem = 'name' | 'body' | 'email' | 'links'
 
 /** What is wrong with a submission, or null when it can be posted. */
 export function commentProblem(input: { name: string, email: string, body: string }): CommentProblem | null {
-  const { name, email, body } = input
+  const name = input.name.trim()
+  const email = input.email.trim()
+  const body = input.body.trim()
   if (name.length < COMMENT_LIMITS.name.min || name.length > COMMENT_LIMITS.name.max)
     return 'name'
   if (body.length < COMMENT_LIMITS.body.min || body.length > COMMENT_LIMITS.body.max)
