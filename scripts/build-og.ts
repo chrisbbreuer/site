@@ -3,10 +3,13 @@
 // the avatar used minimally (small, top-left) so the focus stays on the words.
 //
 // This writes self-contained HTML into public/_og/, which is rendered through
-// the in-app browser at 2x and downscaled to public/images/og/<slug>.jpg.
-// The _og/ scratch dir is removed once the JPGs are captured.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+// headless Chrome at 2x (1200x630) and downscaled to public/images/og/<slug>.jpg.
+// Pass `--render` to render the JPGs directly and clean up `public/_og/`.
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
+import process from 'node:process'
 
 interface Card {
   slug: string
@@ -20,19 +23,19 @@ const cards: Card[] = [
     slug: 'home',
     path: '~',
     title: 'Chris Breuer',
-    desc: 'Software engineer, founder of Stacks, ultra\u00A0skyrunner, dog person. Notes on developer tooling and long days in the mountains.',
+    desc: 'Software engineer, founder of Stacks, ultra runner. Building Mac apps, open-source TypeScript tools, and running long days in the mountains.',
   },
   {
     slug: 'about',
     path: '~/about',
     title: 'About',
-    desc: 'Obsessed with developer and agentic tooling, and steep trails. Los Angeles based, usually on a trail with the dogs.',
+    desc: 'Obsessed with developer and agentic tooling, and steep trails. Los Angeles based, usually on a trail with Mo.',
   },
   {
     slug: 'apps',
     path: '~/apps',
     title: 'Apps',
-    desc: 'The products, as opposed to the packages. HQ.training, Wildloop, OpenFarm, and the HQ suite.',
+    desc: 'Mac apps including SystemCleaner, Scout, Hush, and Uplink, plus HQ.training, Wildloop, and the HQ suite.',
   },
   {
     slug: 'goals',
@@ -57,6 +60,24 @@ const cards: Card[] = [
     path: '~/blog',
     title: 'Blog',
     desc: 'Both halves: developer and agentic tooling, and long days in the mountains. Mostly where those turn out to be the same problem.',
+  },
+  {
+    slug: 'wip',
+    path: '~/wip',
+    title: 'WIP',
+    desc: 'Both halves tracked one square a day: work from GitHub and fitness from HQ.training.',
+  },
+  {
+    slug: 'stacks',
+    path: '~/stacks',
+    title: 'Stacks',
+    desc: 'A full-stack TypeScript framework on Bun: stx templates, ORM, auth, queues, commerce, CMS, and cloud deploys.',
+  },
+  {
+    slug: 'home-lang',
+    path: '~/home',
+    title: 'Home',
+    desc: 'A language for JavaScript and TypeScript: a drop-in tsc, a Bun and Node runtime, and a native language in one Zig toolchain.',
   },
 ]
 
@@ -233,11 +254,102 @@ function cardRidgePath(): string {
 
 const ridgePath = cardRidgePath()
 
-const outDir = join(import.meta.dir, '..', 'public', '_og')
+const rootDir = join(import.meta.dir, '..')
+const publicDir = join(rootDir, 'public')
+const outDir = join(publicDir, '_og')
+const ogDir = join(publicDir, 'images', 'og')
 mkdirSync(outDir, { recursive: true })
 for (const c of cards) {
   writeFileSync(join(outDir, `${c.slug}.html`), html(c))
   // eslint-disable-next-line no-console
   console.log(`wrote _og/${c.slug}.html`)
 }
-console.log(`\n${cards.length} cards → render at http://localhost:3000/_og/<slug>.html`)
+
+function findChrome(): string | null {
+  const candidates = [
+    process.env.CHROME_PATH,
+    '/Applications/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+  ].filter(Boolean) as string[]
+
+  const pwCache = join(homedir(), 'Library/Caches/ms-playwright')
+  if (existsSync(pwCache)) {
+    for (const entry of readdirSync(pwCache).filter(name => name.startsWith('chromium-')).sort().reverse()) {
+      candidates.push(
+        join(pwCache, entry, 'chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'),
+        join(pwCache, entry, 'chrome-mac/Chromium.app/Contents/MacOS/Chromium'),
+      )
+    }
+  }
+  return candidates.find(p => existsSync(p)) ?? null
+}
+
+if (process.argv.includes('--render')) {
+  const chrome = findChrome()
+  if (!chrome) {
+    process.stderr.write('No Chrome/Chromium binary found. Set CHROME_PATH or render public/_og/*.html manually.\n')
+    process.exit(1)
+  }
+
+  const onlySlugs = new Set(
+    process.argv.slice(2).filter(arg => !arg.startsWith('--')),
+  )
+  const toRender = onlySlugs.size > 0 ? cards.filter(c => onlySlugs.has(c.slug)) : cards
+  const workDir = join(tmpdir(), `og-render-${process.pid}`)
+  mkdirSync(workDir, { recursive: true })
+  mkdirSync(ogDir, { recursive: true })
+
+  const server = Bun.serve({
+    hostname: '127.0.0.1',
+    port: 0,
+    fetch(req) {
+      const pathname = decodeURIComponent(new URL(req.url).pathname)
+      const filePath = join(publicDir, pathname)
+      if (existsSync(filePath))
+        return new Response(Bun.file(filePath))
+      return new Response('Not found', { status: 404 })
+    },
+  })
+
+  try {
+    for (const c of toRender) {
+      const png = join(workDir, `${c.slug}.png`)
+      const jpg = join(ogDir, `${c.slug}.jpg`)
+      const url = `http://127.0.0.1:${server.port}/_og/${c.slug}.html`
+      const proc = Bun.spawn([
+        chrome,
+        '--headless=new',
+        '--disable-gpu',
+        '--hide-scrollbars',
+        '--force-device-scale-factor=2',
+        '--window-size=1200,630',
+        `--screenshot=${png}`,
+        url,
+      ], { stdout: 'ignore', stderr: 'pipe' })
+      const timer = setTimeout(() => { proc.kill('SIGKILL') }, 20000)
+      const code = await proc.exited
+      clearTimeout(timer)
+      if (code !== 0 || !existsSync(png)) {
+        const stderr = await new Response(proc.stderr).text()
+        throw new Error(`Chrome exited ${code} rendering ${c.slug}: ${stderr.slice(0, 400)}`)
+      }
+      execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '88', '-z', '630', '1200', png, '--out', jpg], {
+        stdio: 'pipe',
+        timeout: 10000,
+      })
+      // eslint-disable-next-line no-console
+      console.log(`rendered images/og/${c.slug}.jpg`)
+    }
+  }
+  finally {
+    server.stop(true)
+    rmSync(workDir, { recursive: true, force: true })
+    rmSync(outDir, { recursive: true, force: true })
+  }
+}
+else {
+  // eslint-disable-next-line no-console
+  console.log(`\n${cards.length} cards -> render with \`bun scripts/build-og.ts --render\` or at http://localhost:3000/_og/<slug>.html`)
+}
