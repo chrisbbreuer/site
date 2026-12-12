@@ -10,13 +10,13 @@
   ],
   "license": "MIT",
   "funding": "https://github.com/sponsors/chrisbbreuer",
-  "homepage": "https://github.com/stacksjs/stacks#readme",
+  "homepage": "https://chrisbreuer.me",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stacksjs/stacks.git"
+    "url": "git+https://github.com/chrisbbreuer/site.git"
   },
   "bugs": {
-    "url": "https://github.com/stacksjs/stacks/issues"
+    "url": "https://github.com/chrisbbreuer/site/issues"
   },
   "scripts": {
     "build:reset": "rm -rf node_modules && bun install && ./buddy generate:types && ./buddy lint:fix",

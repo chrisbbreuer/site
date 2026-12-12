@@ -36,7 +36,7 @@ export interface BlogConfig {
 const config: BlogConfig = {
   subdomain: 'blog',
   title: 'Chris Breuer',
-  description: 'Notes on developer tooling, TypeScript, Bun, and building Stacks.',
+  description: 'Notes on developer and agentic tooling, skyrunning, and long days in the mountains.',
   postsPerPage: 10,
   enableComments: true,
   enableRss: true,
@@ -48,8 +48,10 @@ const config: BlogConfig = {
   nav: [
     { text: 'Blog', link: '/blog' },
     { text: 'About', link: '/about' },
+    { text: 'Apps', link: '/apps' },
+    { text: 'Goals', link: '/goals' },
     { text: 'Projects', link: '/projects' },
-    { text: 'Uses', link: '/uses' },
+    { text: 'WIP', link: '/wip' },
     { text: 'GitHub', link: 'https://github.com/chrisbbreuer' },
   ],
   themes: ['light', 'dark'],
@@ -58,7 +60,7 @@ const config: BlogConfig = {
   emptyTitle: 'The first post is in the works',
   emptyText: 'Notes on developer tooling, TypeScript, and Bun. Drop your email and new posts land in your inbox the moment they ship.',
   social: {
-    twitter: 'stacksjs',
+    twitter: 'chrisbbreuer',
     github: 'chrisbbreuer',
   },
   theme: {

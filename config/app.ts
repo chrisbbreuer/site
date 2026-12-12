@@ -9,11 +9,11 @@ import { env } from '@stacksjs/env'
  * you have any questions, feel free to reach out via Discord or GitHub Discussions.
  */
 export default {
-  name: env.APP_NAME ?? 'Stacks',
-  description: 'Stacks is a full-stack framework for building modern web applications.',
+  name: env.APP_NAME ?? 'Chris Breuer',
+  description: 'Chris Breuer builds Stacks, open-source TypeScript libraries, and Mac apps, and writes about software and skyrunning.',
   env: env.APP_ENV ?? 'local',
-  url: env.APP_URL ?? 'stacks.localhost',
-  redirectUrls: ['stacksjs.com'],
+  url: env.APP_URL ?? 'chrisbreuer.me',
+  redirectUrls: ['www.chrisbreuer.me'],
   debug: env.DEBUG ?? false,
   key: env.APP_KEY,
 
