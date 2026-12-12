@@ -281,6 +281,22 @@ main { padding: 3.5rem 0 2rem; }
   font-size: 0.88em;
 }
 .post-body img { max-width: 100%; height: auto; border-radius: 8px; }
+.post-body figure.post-video {
+  margin: 1.8rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.post-body figure.post-video video {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  max-height: 75vh;
+  border-radius: 8px;
+  border: 1px solid var(--divider);
+  background: #000000;
+}
 .post-body hr {
   border: 0;
   border-top: 1px solid var(--divider);

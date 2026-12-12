@@ -22,6 +22,21 @@
     "url": "/blog/san-diego"
   },
   {
+    "start": "2026-10-30",
+    "end": "2026-10-31",
+    "title": "Santa Barbara",
+    "place": "Santa Monica to Santa Barbara",
+    "detail": "Coastal run from Santa Monica up through Malibu, Carpinteria, and into Santa Barbara, with a Falcon launch overhead and natural tar on my shoes.",
+    "url": "/blog/santa-barbara"
+  },
+  {
+    "start": "2026-12-31",
+    "when": "Late December 2026",
+    "title": "Phoenix five peaks",
+    "place": "Phoenix, Arizona",
+    "detail": "End-of-year run collecting the five peaks around Phoenix, around 30 miles to get back into training."
+  },
+  {
     "year": 2027,
     "when": "2027",
     "title": "Stacks conference",
