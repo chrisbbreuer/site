@@ -1,41 +1,21 @@
 <script server>
 const path = require('node:path')
-const { featuredMacApps } = require(path.join(process.cwd(), 'resources/utils/portfolio.ts'))
+const { macApps, webApps, devApps, allApps } = require(path.join(process.cwd(), 'resources/utils/portfolio.ts'))
 
 const title = 'Apps - Chris Breuer'
 const description = 'The apps Chris Breuer builds, from SystemCleaner, Scout, Hush, and Uplink on the Mac to HQ.training, Wildloop, and the HQ suite.'
 const activeNav = 'apps'
 const pagePath = '/apps'
 
-const apps = [
-  { name: 'HQ.training', url: 'https://hq.training', text: 'An operating system for modern gyms, coaches and athletes: memberships, billing, scheduling and check-in, with training analysis pulled from Oura, WHOOP, Garmin, Apple Health and the rest.' },
-  { name: 'Wildloop', url: 'https://wildloop.org', text: 'Trail discovery and GPS recording, with clubs, challenges and fastest known times. Underneath it is a territory game: close a loop and you claim the ground inside it.' },
-  // { name: 'OpenFarm', url: 'https://openfarm.ing', text: 'Autonomous drone scouting and targeted treatment for farms. Find the problem acre before it spreads, and treat that acre rather than the whole field.' },
-  { name: 'CommsHQ', url: 'https://commshq.com', text: 'Creator-first communications: publishing, automation and commerce marketing in one place.' },
-  // Commented out rather than deleted, so it comes back as one line when it
-  // is ready to be shown.
-  // { name: 'CampusHQ', url: 'https://campushq.org', text: 'Event management for independent schools: the calendar, the parent volunteers, the reminders nobody has time to send, and the spring gala with its silent auction.' },
-  { name: 'Very Good Adblock', url: 'https://very-good-adblock.org', text: 'A fast Manifest V3 ad blocker for Chrome, Firefox and Safari.' },
-  { name: 'Kept', url: 'https://github.com/stacksjs/library', text: 'Tasks, notes, and shareable prompt libraries on the web and Mac.' },
-  { name: 'Postline', url: 'https://github.com/stacksjs/postline', text: 'Compose once and publish across social networks, with scheduling, analytics, and a unified inbox.' },
-  { name: 'Cursio', url: 'https://github.com/stacksjs/cursio', text: 'A learning management system for running an online school.' },
-  { name: 'Buddy Wheels', url: 'https://buddywheels.org', text: 'Repairable mobility equipment for dogs, inspired by Buddy.' },
+const sections = [
+  { id: 'mac', label: 'Mac apps', items: macApps },
+  { id: 'web', label: 'Web and mobile apps', items: webApps },
+  { id: 'dev', label: 'For people who ship', items: devApps },
 ]
 
-const macApps = [
-  ...featuredMacApps,
-  { name: 'Barista', url: 'https://github.com/stacksjs/barista', text: 'Organize the icons in your Mac menu bar.' },
-  { name: 'Pomodoro', url: 'https://github.com/stacksjs/pomodoro', text: 'A simple focus timer in the Mac menu bar.' },
-]
-
-const devApps = [
-  { name: 'TinkerBelle', url: 'https://tinkerbelle.app', text: 'Run TypeScript against your app locally or on a server.' },
-  { name: 'ReviewOS', url: 'https://reviewos.org', text: 'An open-source, self-hostable git forge built around code review.' },
-  { name: 'StatusHQ', url: 'https://statushq.org', text: 'Self-hostable status pages and uptime monitoring.' },
-  { name: 'BugHQ', url: 'https://bughq.org', text: 'Error tracking for people who ship.' },
-  { name: 'LogHQ', url: 'https://loghq.org', text: 'Log management for people who ship.' },
-  { name: 'AnalyticsHQ', url: 'https://analyticshq.org', text: 'Privacy-first, cookieless web analytics: real-time visitors, sources and conversions, with no consent banner to apologise for.' },
-]
+const requestedCategory = typeof query === 'object' && query ? String(query.category || '').toLowerCase() : ''
+const activeCategory = sections.some(s => s.id === requestedCategory) ? requestedCategory : ''
+const totalCount = allApps.length
 </script>
 
 @layout('layouts/site')
@@ -43,39 +23,42 @@ const devApps = [
 @section('content')
   <h1 class="page-title">Apps.</h1>
   <p class="page-lead">
-    The apps I build for the Mac, for the web, and for people who ship software.
-    Many of them run on <a href="/stacks">Stacks</a>.
+    {{ totalCount }} apps I build for the Mac, for the web, and for people who ship software.
+    Many of them run on <a href="/stacks">Stacks</a> and <a href="https://github.com/craft-native/craft">Craft</a>.
   </p>
 
-  <h2 class="section-label">Mac apps</h2>
-  <ul class="entry-list">
-    @foreach (macApps as app)
-      <li>
-        <span class="entry-name"><a href="{{ app.url }}">{{ app.name }}</a></span>
-        <span class="entry-desc">{{ app.text }}</span>
-      </li>
-    @endforeach
-  </ul>
+  <div class="apps-filter">
+    <div class="apps-chips" role="group" aria-label="Filter apps by category">
+      <button type="button" class="apps-chip{{ activeCategory ? '' : ' is-active' }}" data-category="" aria-pressed="{{ activeCategory ? 'false' : 'true' }}">All <span class="chip-count">{{ totalCount }}</span></button>
+      @foreach (sections as section)
+        <button type="button" class="apps-chip{{ activeCategory === section.id ? ' is-active' : '' }}" data-category="{{ section.id }}" aria-pressed="{{ activeCategory === section.id ? 'true' : 'false' }}">{{ section.label }} <span class="chip-count">{{ section.items.length }}</span></button>
+      @endforeach
+    </div>
+  </div>
 
-  <h2 class="section-label">Web and mobile apps</h2>
-  <ul class="entry-list">
-    @foreach (apps as app)
-      <li>
-        <span class="entry-name"><a href="{{ app.url }}">{{ app.name }}</a></span>
-        <span class="entry-desc">{{ app.text }}</span>
-      </li>
-    @endforeach
-  </ul>
-
-  <h2 class="section-label">For people who ship</h2>
-  <ul class="entry-list">
-    @foreach (devApps as app)
-      <li>
-        <span class="entry-name"><a href="{{ app.url }}">{{ app.name }}</a></span>
-        <span class="entry-desc">{{ app.text }}</span>
-      </li>
-    @endforeach
-  </ul>
+  @foreach (sections as section)
+    <section class="apps-section" data-category="{{ section.id }}"@if (activeCategory && activeCategory !== section.id) hidden@endif>
+      <h2 class="section-label">
+        {{ section.label }}
+        <span class="label-meta">{{ section.items.length }}</span>
+      </h2>
+      <div class="app-grid">
+        @foreach (section.items as app)
+          <a class="app-card" href="{{ app.url }}" target="_blank" rel="noopener noreferrer">
+            <img class="app-icon" src="{{ app.icon }}" alt="{{ app.name }} app icon" width="44" height="44" loading="lazy" decoding="async">
+            <div class="app-card-body">
+              <div class="app-card-head">
+                <h3 class="app-card-name">{{ app.name }}</h3>
+                <span class="app-card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="app-card-meta">{{ app.platform }}@if (app.host) · {{ app.host }}@endif</p>
+              <p class="app-card-desc">{{ app.text }}</p>
+            </div>
+          </a>
+        @endforeach
+      </div>
+    </section>
+  @endforeach
 
   <h2 class="section-label">The tooling underneath</h2>
   <p class="empty-note">

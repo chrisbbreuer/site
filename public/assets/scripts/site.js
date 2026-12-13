@@ -28,6 +28,55 @@
     }
   }
 
+  function initAppsFilter() {
+    var bar = document.querySelector('.apps-filter')
+    if (!bar || bar.__wired) return
+    bar.__wired = true
+
+    var chips = Array.prototype.slice.call(bar.querySelectorAll('.apps-chip[data-category]'))
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.apps-section[data-category]'))
+    var active = ''
+
+    function syncUrl() {
+      if (!window.URLSearchParams || !history.replaceState) return
+      var params = new URLSearchParams(location.search)
+      if (active) params.set('category', active)
+      else params.delete('category')
+      var qs = params.toString()
+      var next = location.pathname + (qs ? '?' + qs : '') + location.hash
+      if (next !== location.pathname + location.search + location.hash) {
+        history.replaceState(history.state, '', next)
+      }
+    }
+
+    function apply(category, updateUrl) {
+      var valid = sections.some(function (s) { return s.getAttribute('data-category') === category })
+      active = valid ? category : ''
+      chips.forEach(function (chip) {
+        var isMatch = (chip.getAttribute('data-category') || '') === active
+        chip.classList.toggle('is-active', isMatch)
+        chip.setAttribute('aria-pressed', isMatch ? 'true' : 'false')
+      })
+      sections.forEach(function (sec) {
+        sec.hidden = active !== '' && sec.getAttribute('data-category') !== active
+      })
+      if (updateUrl !== false) syncUrl()
+    }
+
+    var initial = ''
+    if (window.URLSearchParams) {
+      initial = (new URLSearchParams(location.search).get('category') || '').toLowerCase()
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var next = chip.getAttribute('data-category') || ''
+        apply(next && next === active ? '' : next, true)
+      })
+    })
+    apply(initial, false)
+  }
+
   function initBlogFilter() {
     var bar = document.querySelector('.blog-filter')
     var list = document.querySelector('.post-index')
@@ -517,6 +566,7 @@
 
   function init() {
     updateNav()
+    initAppsFilter()
     initBlogFilter()
     initProjectFilter()
     initCodeCopy()

@@ -2,7 +2,8 @@
 const path = require('node:path')
 const { blogPosts } = require(path.join(process.cwd(), 'resources/utils/blog-posts.ts'))
 const { homeEvents } = require(path.join(process.cwd(), 'resources/utils/events.ts'))
-const { featuredMacApps, featuredLibraries } = require(path.join(process.cwd(), 'resources/utils/portfolio.ts'))
+const { featuredMacApps, featuredPlatforms, featuredLibraries, allApps } = require(path.join(process.cwd(), 'resources/utils/portfolio.ts'))
+const totalAppsCount = allApps.length
 
 const title = 'Chris Breuer - Software engineer, founder & trail runner'
 const description = 'Chris Breuer builds Stacks, open-source TypeScript libraries, and Mac apps including SystemCleaner, Scout, Hush, and Uplink. He writes about software and skyrunning.'
@@ -27,37 +28,37 @@ const posts = blogPosts()
   </div>
 
   <h2 class="section-label">Mac apps</h2>
-  <ul class="entry-list">
+  <div class="home-app-grid">
     @foreach (featuredMacApps as app)
-      <li>
-        <span class="entry-name"><a href="{{ app.url }}">{{ app.name }}</a></span>
-        <span class="entry-desc">{{ app.text }}</span>
-      </li>
+      <a class="home-app-card" href="{{ app.url }}" target="_blank" rel="noopener noreferrer">
+        <img class="app-icon app-icon--sm" src="{{ app.icon }}" alt="{{ app.name }} app icon" width="36" height="36" loading="lazy" decoding="async">
+        <div class="home-app-body">
+          <div class="home-app-head">
+            <span class="home-app-name">{{ app.name }}</span>
+            <span class="app-card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="home-app-desc">{{ app.text }}</p>
+        </div>
+      </a>
     @endforeach
-  </ul>
+  </div>
+  <p class="section-more"><a href="/apps">See all {{ totalAppsCount }} apps <span aria-hidden="true">→</span></a></p>
 
   <h2 class="section-label">Building</h2>
-  <ul class="entry-list">
-    <li>
-      <span class="entry-name"><a href="/stacks">Stacks</a></span>
-      <span class="entry-desc">A full-stack TypeScript framework on Bun, and the open-source tools behind it.</span>
-    </li>
-    <li>
-      <span class="entry-name"><a href="/home">Home</a></span>
-      <span class="entry-desc">A language for JavaScript and TypeScript, with the runtime of Node and Bun built in and a drop-in tsc that type-checks your project many times faster.</span>
-    </li>
-    <li>
-      <span class="entry-name"><a href="https://hq.training">HQ.training</a></span>
-      <span class="entry-desc">Memberships, scheduling and billing for gyms and coaches, alongside athletes' training data.</span>
-    </li>
-    <li>
-      <span class="entry-name"><a href="https://wildloop.org">Wildloop</a></span>
-      <span class="entry-desc">Discover trails, record runs, and claim territory by closing a loop.</span>
-    </li>
-    <li>
-      <span class="entry-name"><a href="https://tinkerbelle.app">TinkerBelle</a></span>
-      <span class="entry-desc">Run TypeScript against your app locally or on a server.</span>
-    </li>
+  <ul class="entry-list entry-list--icons">
+    @foreach (featuredPlatforms as item)
+      <li>
+        <span class="entry-name entry-name--icon">
+          <img class="app-icon app-icon--xs" src="{{ item.icon }}" alt="" width="24" height="24" loading="lazy" decoding="async">
+          @if (item.url.startsWith('/'))
+            <a href="{{ item.url }}">{{ item.name }}</a>
+          @else
+            <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.name }}</a>
+          @endif
+        </span>
+        <span class="entry-desc">{{ item.text }}</span>
+      </li>
+    @endforeach
   </ul>
 
   <h2 class="section-label">Libraries and tools</h2>

@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'bun:test'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import process from 'node:process'
 import { cleanSlug, commentProblem } from '../../resources/utils/blog-comments'
 import { eventDateLabel, homeEvents } from '../../resources/utils/events'
-import { featuredLibraries, featuredMacApps } from '../../resources/utils/portfolio'
+import { allApps, featuredLibraries, featuredMacApps, featuredPlatforms } from '../../resources/utils/portfolio'
 import { longPostDate } from '../../resources/utils/post-date'
 import { readingStats } from '../../resources/utils/reading-stats'
 
@@ -87,11 +90,17 @@ describe('blog comment validation', () => {
 })
 
 describe('portfolio featured items', () => {
-  it('uses valid https URLs and no em or en dashes in copy', () => {
-    for (const item of [...featuredMacApps, ...featuredLibraries]) {
+  it('uses valid URLs, existing local app icons, and no em or en dashes in copy', () => {
+    for (const item of [...allApps, ...featuredLibraries]) {
       expect(item.name.length).toBeGreaterThan(0)
       expect(item.url.startsWith('https://')).toBe(true)
       expect(item.text).not.toMatch(/[\u2013\u2014]/)
     }
+    for (const item of [...allApps, ...featuredPlatforms]) {
+      expect(item.icon.startsWith('/images/apps/')).toBe(true)
+      expect(existsSync(join(process.cwd(), 'public', item.icon))).toBe(true)
+      expect(item.text).not.toMatch(/[\u2013\u2014]/)
+    }
+    expect(featuredMacApps.length).toBeGreaterThanOrEqual(5)
   })
 })
