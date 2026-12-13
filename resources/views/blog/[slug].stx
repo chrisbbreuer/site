@@ -1,14 +1,14 @@
 <script server>
 const fs = require('node:fs')
 const path = require('node:path')
-const { parseMarkdownWithFrontmatter } = require('@stacksjs/ts-md')
 // Figures, image grids sized from the files in public/, lazy loading,
 // click-to-zoom and embeds for bare links: the Stacks default for post bodies,
 // built on ts-medium-editor's article renderer.
-const { renderPostHtml, articleHead, articleScript } = require('@stacksjs/cms/article')
+const { articleHead, articleScript } = require('@stacksjs/cms/article')
+const { renderBlogMarkdown } = require(path.join(process.cwd(), 'resources/utils/blog-render.ts'))
 const { readingStats } = require(path.join(process.cwd(), 'resources/utils/reading-stats.ts'))
 const { longPostDate } = require(path.join(process.cwd(), 'resources/utils/post-date.ts'))
-const { blogPosts, adjacentPosts } = require(path.join(process.cwd(), 'resources/utils/blog-posts.ts'))
+const { blogPosts, adjacentPosts, normalizeTags } = require(path.join(process.cwd(), 'resources/utils/blog-posts.ts'))
 const { approvedComments, COMMENT_LIMITS } = require(path.join(process.cwd(), 'resources/utils/blog-comments.ts'))
 const blogConfig = require(path.join(process.cwd(), 'config/blog.ts')).default
 
@@ -20,14 +20,15 @@ const file = path.join(process.cwd(), 'content/blog', `${slug}.md`)
 let post = null
 if (slug && fs.existsSync(file)) {
   const raw = fs.readFileSync(file, 'utf-8')
-  const { data, html } = parseMarkdownWithFrontmatter(raw)
+  const { data, html } = renderBlogMarkdown(raw)
   const stats = readingStats(raw)
   post = {
     title: data.title || slug,
     date: typeof data.date === 'string' ? data.date : '',
     excerpt: data.excerpt || data.description || '',
     author: data.author || 'Chris Breuer',
-    html: renderPostHtml(html),
+    tags: normalizeTags(data.tags),
+    html,
     stats: stats.label,
     words: stats.words,
   }
@@ -70,7 +71,7 @@ const noIndex = !post
 // Tells the layout this page is an article rather than a page, and hands it
 // the metadata crawlers and JSON-LD structured data use.
 const ogArticle = post && post.date
-  ? { published: post.date, title: post.title, author: post.author, words: post.words }
+  ? { published: post.date, title: post.title, author: post.author, words: post.words, tags: post.tags }
   : null
 </script>
 
@@ -94,6 +95,13 @@ const ogArticle = post && post.date
         @if (post.excerpt)<p class="post-deck">{{ post.excerpt }}</p>@endif
         @if (post.date)
           <p class="post-meta">{{ post.author }} · <time datetime="{{ post.date }}">{{ post.longDate }}</time> · {{ post.stats }}</p>
+        @endif
+        @if (post.tags && post.tags.length > 0)
+          <ul class="post-tags post-header-tags" aria-label="Tags">
+            @foreach (post.tags as tag)
+              <li><a class="post-tag" href="/blog?tag={{ tag }}">#{{ tag }}</a></li>
+            @endforeach
+          </ul>
         @endif
       </header>
       <div class="post-body prose">

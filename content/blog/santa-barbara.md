@@ -5,6 +5,7 @@ excerpt: From Santa Monica to Santa Barbara under a Falcon launch, natural tar f
 date: 2026-12-12
 author: Chris Breuer
 authorBio: Software engineer, founder of Stacks, trail runner. Los Angeles based.
+tags: [running, california, hq-training, buddy]
 ---
 
 At the end of October I set out from Santa Monica on Friday night to run up the coast to Santa Barbara. It ended up being a run I will not forget, both for what happened on the way up and for what was waiting when I got back home.
@@ -30,7 +31,7 @@ Before heading out, I wondered what the running conditions along the coast would
 
 There was only one place that tried to make passing on foot impossible: right by the Bel-Air Bay Club near Will Rogers State Beach. On the map, you cannot get through along the water, so Apple Maps tries to send you on a big inland detour up through the canyon and back down just to bypass their stretch of beach.
 
-Obviously I did not take the detour. I just found it pretty funny that a fancy private club like that would rather route people miles up into the hills than have anyone walking past their facilities.
+Obviously I did not take the detour. I just found it a little weird that one of the fanciest spots along the coast has no sidewalk for people to walk past it.
 
 ![Apple Maps walking directions showing a wide inland loop up through Temescal Canyon and N Las Casas Ave around Will Rogers State Beach](/images/blog/santa-barbara/img-7118-lg.webp "9:52 PM, the detour around the Bel-Air Bay Club")
 
@@ -83,9 +84,9 @@ The card above is built automatically by [HQ.training](https://hq.training) for 
 
 When I got back home, my dog Buddy stopped being able to walk.
 
-We have been through every possibility trying to figure out the exact cause. It seemingly ended up being a neurological issue, because he also lost his sight and his hearing around the same time. Having all of that happen at once has been heavy, and life has changed quite a bit recently around taking care of him.
+We have been through every possibility trying to figure out the exact cause. It seemingly ended up being a neurological issue, because he also lost his sight and his hearing around the same time, and the arthritis is not helping either. Having all of that happen at once has been heavy, and life has changed quite a bit recently around taking care of him.
 
-Through all of it, he is still in good spirits, still the same good boy he has always been. If you have ever typed `./buddy` in a Stacks project, he is the reason the Stacks CLI is named after him.
+Right now he is in physical therapy at [CARE (California Animal Rehabilitation)](https://calanimalrehab.com/), and they take great care of him. Through all of it, he is still in good spirits, still the same good boy he has always been. If you have ever typed `./buddy` in a Stacks project, he is the reason the Stacks CLI is named after him.
 
 ## Next up: five peaks in Phoenix
 
