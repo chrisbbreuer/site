@@ -68,11 +68,11 @@ Because of that, I took the past several weeks to rest it properly and stayed aw
 
 Here is the main activity from [HQ.training](https://hq.training), recorded on Garmin from Santa Monica up the coast into Santa Barbara:
 
-![HQ.training activity summary for Friday October 30 showing 52.11 miles, 11h 04m active duration, 20:26:13 moving time, 21:13:16 elapsed, 1,634 ft elevation gain, 116 bpm average heart rate, and the coastal route map from Santa Monica to Santa Barbara](/images/blog/santa-barbara/hq-santa-barbara-lg.webp "Friday, October 30, recorded on Garmin and viewed in HQ.training")
+![HQ.training activity summary for Friday October 30 showing 52.11 miles, 11h 04m duration, 1,634 ft elevation gain, 116 bpm average heart rate, 195 W average power, 5,493 kcal, and the coastal route map from Santa Monica to Santa Barbara](/images/blog/santa-barbara/hq-santa-barbara-lg.webp "Friday, October 30, recorded on Garmin and viewed in HQ.training")
 
 - **Distance:** 52.11 miles on the main activity (plus another 9.86 miles logged Saturday).
-- **Time:** 11h 04m active duration, 20:26:13 moving time, 21:13:16 elapsed.
-- **Elevation:** 1,634 ft of climbing (`-16` to `220 ft` along the coast).
+- **Time:** 11h 04m active moving time (about 12:45 a mile), 21h 13m elapsed after pausing the watch with Garmin's Resume Later while I slept.
+- **Elevation:** 1,634 ft of climbing along the coast.
 - **Effort:** 116 bpm average heart rate (165 bpm max), 195 W average power (222 W normalized), 5,493 kcal.
 
 ## Coming home to Buddy
