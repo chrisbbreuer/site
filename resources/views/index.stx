@@ -85,14 +85,44 @@ const posts = blogPosts()
 
   @if (recent.length > 0)
     <h2 class="section-label">Recently</h2>
-    <ul class="entry-list">
+    <div class="recent-grid">
       @foreach (recent as event)
-        <li>
-          <span class="entry-name">@if (event.url)<a href="{{ event.url }}">{{ event.title }}</a>@else{{ event.title }}@endif</span>
-          <span class="entry-desc">@if (event.place){{ event.place }}. @endif{{ event.detail }} <span class="entry-meta">{{ event.whenLabel }}</span></span>
-        </li>
+        @if (event.hqActivityId)
+          <hq-activity-card
+            class="recent-card"
+            activity="{{ event.hqActivityId }}"
+            format="map"
+            theme="class"
+            units="imperial"
+            api="/api/hq"
+            href="{{ event.url || `https://hq.training/a/${event.hqActivityId}` }}"
+            target="{{ event.url && event.url.startsWith('/') ? '_self' : '_blank' }}"
+            alt="{{ event.title }} route map"
+            loading="lazy"
+          >
+            <div class="recent-card-body">
+              <div class="recent-card-head">
+                <h3 class="recent-card-title">{{ event.title }}</h3>
+                @if (event.stats)<span class="recent-card-stats">{{ event.stats }}</span>@endif
+              </div>
+              <p class="recent-card-desc">@if (event.place){{ event.place }}. @endif{{ event.detail }}</p>
+              <span class="recent-card-date">{{ event.whenLabel }}</span>
+            </div>
+          </hq-activity-card>
+        @else
+          <a class="recent-card recent-card-plain" href="{{ event.url || '/blog' }}">
+            <div class="recent-card-body">
+              <div class="recent-card-head">
+                <h3 class="recent-card-title">{{ event.title }}</h3>
+                @if (event.stats)<span class="recent-card-stats">{{ event.stats }}</span>@endif
+              </div>
+              <p class="recent-card-desc">@if (event.place){{ event.place }}. @endif{{ event.detail }}</p>
+              <span class="recent-card-date">{{ event.whenLabel }}</span>
+            </div>
+          </a>
+        @endif
       @endforeach
-    </ul>
+    </div>
   @endif
 
   <h2 class="section-label">Writing</h2>

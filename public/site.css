@@ -674,6 +674,103 @@ main { padding: 3.5rem 0 2rem; }
   color: var(--text-3);
 }
 
+/* ── Recent route map cards (home) ──────────────────────────────────────── */
+.recent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.25rem;
+}
+.recent-card {
+  display: block;
+  height: 100%;
+  --hq-card-radius: 10px;
+  --hq-card-border: 1px solid var(--divider);
+  --hq-card-hover-border: var(--text-3);
+  --hq-card-bg: var(--bg);
+  --hq-card-placeholder: var(--bg-soft);
+  --hq-card-placeholder-light: var(--bg-soft);
+  --hq-card-padding: 0;
+}
+hq-activity-card.recent-card:not(:defined) {
+  border: 1px solid var(--divider);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.recent-card::part(card) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.recent-card::part(media) {
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--divider);
+  overflow: hidden;
+}
+.recent-card::part(body) {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+.recent-card-plain {
+  border: 1px solid var(--divider);
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.18s ease;
+}
+.recent-card-plain:hover { border-color: var(--text-3); }
+.recent-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1 1 auto;
+  padding: 0.8rem 0.85rem 0.85rem;
+}
+.recent-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.recent-card-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-1);
+}
+.recent-card:hover .recent-card-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.recent-card-stats {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.recent-card-desc {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.recent-card-date {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-3);
+}
+
+@media (max-width: 680px) {
+  .recent-grid { grid-template-columns: 1fr; gap: 1rem; }
+}
+
 @media (max-width: 640px) {
   .entry-list li { grid-template-columns: 1fr; gap: 0.15rem; }
   .post-list a:not(.post-tag) { flex-direction: column; gap: 0.25rem; }

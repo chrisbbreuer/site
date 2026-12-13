@@ -1,23 +1,21 @@
 import type { RequestInstance } from '@stacksjs/types'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import process from 'node:process'
 import { Action } from '@stacksjs/actions'
 
 /**
- * `GET /api/hq/...` - HQ.training's chart embeds on /wip, through this site.
+ * `GET /api/hq/...` - HQ.training's embeddable web components and media,
+ * proxied and cached through this site.
  *
- * The page points each chart's `api` at /api/hq, so the components' code
- * (`/assets/scripts/*.js`, and the `/assets/elements/*.js` modules a script
- * imports relative to itself) and their SVGs
- * (`/api/embed/{activity|weight}/{token}.svg`) all come through here.
+ * Pages point each component's `api` at `/api/hq`, so component loaders
+ * (`/assets/scripts/*.js`), compiled element modules (`/assets/elements/*.js`,
+ * `/assets/elements/chunks/*.js`), chart SVGs (`/api/embed/{activity|weight}/{token}.svg`),
+ * and activity route map cards (`/api/a/{id}/{variant}.{svg|png}`) all come
+ * through here.
  *
- * A chart is kept for a day: HQ.training sends no-store, and a day-old chart
- * is fresh enough for a page that draws one square a day. Code is kept for
- * an hour, as HQ.training itself says: a loader, its element and the runtime
- * they share are cached separately, and a day apart they could disagree.
- *
- * Only this site's own tokens get through, so it never proxies anyone else's
- * chart, and only plain script names from those two folders. When
- * HQ.training is down, the last good answer is served past its time rather
- * than an error.
+ * Only this site's own chart tokens and allowlisted activity IDs (from
+ * `content/events.json`) get through, so this never becomes an open proxy.
  */
 const DAY = 24 * 60 * 60
 const HOUR = 60 * 60
@@ -38,8 +36,10 @@ const allowedSvgParams = new Set([
   'format',
   'height',
   'hide-empty',
+  'profile',
   'range',
   'ranges',
+  'render',
   'source',
   'theme',
   'unit',
@@ -47,15 +47,31 @@ const allowedSvgParams = new Set([
   'width',
   'year',
 ])
+const activityCardFile = /^(card|og|story|compact|map)\.(svg|png)$/
 
 interface Entry { body: ArrayBuffer, type: string, fetchedAt: number }
+interface Target { path: string, ttl: number, isCode: boolean, fallbackPath?: string, fallbackType?: string }
+
 const cache = new Map<string, Entry>()
 const inFlight = new Map<string, Promise<Entry>>()
+
+function allowedActivityIds(): Set<string> {
+  const ids = new Set<string>()
+  try {
+    const events = JSON.parse(readFileSync(join(process.cwd(), 'content/events.json'), 'utf-8')) as Array<{ hqActivityId?: string }>
+    for (const event of events) {
+      if (typeof event?.hqActivityId === 'string' && /^[a-z0-9-]+$/.test(event.hqActivityId))
+        ids.add(event.hqActivityId)
+    }
+  }
+  catch {}
+  return ids
+}
 
 /**
  * Normalise the query string passed to HQ.training and used as the cache key.
  * Code assets take no parameters (dropping arbitrary `?bust=...` strings that
- * could evict the cache); SVG embeds keep only known parameters in sorted
+ * could evict the cache); SVG/PNG embeds keep only known parameters in sorted
  * order so equivalent requests share one cached entry.
  */
 export function normalizeEmbedQuery(search: string, isCode: boolean): string {
@@ -70,8 +86,6 @@ export function normalizeEmbedQuery(search: string, isCode: boolean): string {
   return `?${new URLSearchParams(kept).toString()}`
 }
 
-// Never kept anywhere: Cloudflare gives an answer with no Cache-Control four
-// hours in the browser, and a 404 kept that long outlives the reason for it.
 function fail(message: string, status: number): Response {
   return new Response(message, {
     status,
@@ -93,12 +107,65 @@ function reply(entry: Entry, ttl: number): Response {
   })
 }
 
+function fallbackResponse(target: Target): Response | null {
+  if (!target.fallbackPath || !existsSync(target.fallbackPath))
+    return null
+  const bytes = readFileSync(target.fallbackPath)
+  return new Response(bytes, {
+    headers: {
+      'Content-Type': target.fallbackType || 'application/octet-stream',
+      'Cache-Control': `public, max-age=${HOUR}`,
+      'X-Content-Type-Options': 'nosniff',
+    },
+  })
+}
+
 /** The HQ.training path a request maps to and how long to keep it, or null when it is not ours to proxy. */
-function upstream(request: RequestInstance): { path: string, ttl: number, isCode: boolean } | null {
+function upstream(request: RequestInstance, search: URLSearchParams): Target | null {
+  const pathname = new URL(request.url, 'http://localhost').pathname
   const file = String(request.getParam('file') || '')
+
+  if (pathname.includes('/hq/assets/elements/chunks/')) {
+    if (!/^[a-z0-9-]+\.js$/.test(file))
+      return null
+    return {
+      path: `/assets/elements/chunks/${file}`,
+      ttl: HOUR,
+      isCode: true,
+      fallbackPath: join(process.cwd(), 'public/assets/hq/elements/chunks', file),
+      fallbackType: 'application/javascript; charset=utf-8',
+    }
+  }
+
   const folder = request.getParam('folder')
-  if (folder)
-    return codeFolders.has(String(folder)) && /^[a-z0-9-]+\.js$/.test(file) ? { path: `/assets/${folder}/${file}`, ttl: HOUR, isCode: true } : null
+  if (folder) {
+    if (!codeFolders.has(String(folder)) || !/^[a-z0-9-]+\.js$/.test(file))
+      return null
+    return {
+      path: `/assets/${folder}/${file}`,
+      ttl: HOUR,
+      isCode: true,
+      fallbackPath: join(process.cwd(), 'public/assets/hq', String(folder), file),
+      fallbackType: 'application/javascript; charset=utf-8',
+    }
+  }
+
+  const activityId = String(request.getParam('id') || '')
+  if (activityId) {
+    if (!allowedActivityIds().has(activityId) || !activityCardFile.test(file))
+      return null
+    const theme = search.get('theme') === 'light' ? 'light' : 'dark'
+    const fallbackPath = file === 'map.png'
+      ? join(process.cwd(), 'public/images/maps', `${activityId}-${theme}.png`)
+      : undefined
+    return {
+      path: `/api/a/${activityId}/${file}`,
+      ttl: DAY,
+      isCode: false,
+      fallbackPath,
+      fallbackType: file.endsWith('.svg') ? 'image/svg+xml; charset=utf-8' : 'image/png',
+    }
+  }
 
   const kind = String(request.getParam('kind') || '')
   const token = tokens[kind]
@@ -120,8 +187,6 @@ function fetchUpstream(url: string): Promise<Entry> {
       type: res.headers.get('content-type') || 'application/octet-stream',
       fetchedAt: Date.now(),
     }
-    // The weight chart asks for its own width, so every viewport is a new
-    // URL: keep the newest few hundred, dropping the oldest first.
     cache.delete(url)
     cache.set(url, entry)
     if (cache.size > MAX_ENTRIES)
@@ -137,16 +202,17 @@ function fetchUpstream(url: string): Promise<Entry> {
 
 export default new Action({
   name: 'HQ.training Embed',
-  description: 'Proxy and cache the HQ.training charts on /wip',
+  description: 'Proxy and cache HQ.training charts and activity map cards',
   method: 'GET',
 
   async handle(request: RequestInstance) {
-    const target = upstream(request)
+    const parsed = new URL(request.url, 'http://localhost')
+    const target = upstream(request, parsed.searchParams)
     if (!target)
       return fail('Not found', 404)
 
     const { path, ttl, isCode } = target
-    const query = normalizeEmbedQuery(new URL(request.url).search, isCode)
+    const query = normalizeEmbedQuery(parsed.search, isCode)
     const url = `${origin}${path}${query}`
     const cached = cache.get(url)
     if (cached && Date.now() - cached.fetchedAt < ttl * 1000)
@@ -154,10 +220,26 @@ export default new Action({
 
     try {
       const entry = await fetchUpstream(url)
+      // Until HQ.training deploys the upgraded <hq-activity-card> element with
+      // theme="class" and format="map", prefer the local copy if upstream still
+      // serves the older pre-map build.
+      if (path === '/assets/elements/hq-activity-card.js' && target.fallbackPath && existsSync(target.fallbackPath)) {
+        const text = new TextDecoder().decode(entry.body)
+        if (!text.includes('data-resolved-theme')) {
+          const fallback = fallbackResponse(target)
+          if (fallback)
+            return fallback
+        }
+      }
       return reply(entry, ttl)
     }
     catch {
-      return cached ? reply(cached, ttl) : fail('HQ.training is unavailable', 502)
+      if (cached)
+        return reply(cached, ttl)
+      const fallback = fallbackResponse(target)
+      if (fallback)
+        return fallback
+      return fail('HQ.training is unavailable', 502)
     }
   },
 })

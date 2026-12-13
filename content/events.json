@@ -11,6 +11,8 @@
     "title": "South Mount Hawkins",
     "place": "San Gabriel Mountains",
     "detail": "With Mo, and a training session up top: pushups and a couple of interval runs.",
+    "stats": "10.5 mi · 2,001 ft",
+    "hqActivityId": "mount-hawkins",
     "url": "/blog/mount-hawkins"
   },
   {
@@ -19,6 +21,8 @@
     "title": "San Diego",
     "place": "La Jolla and the coast",
     "detail": "65 miles in two days: 39.8 from downtown up to La Jolla and back, then 25.3 to Mission Beach. Home two days early, with the rest made up at TriFit.",
+    "stats": "65 mi · 2,303 ft",
+    "hqActivityId": "9az8tvd4dpv7eemffvys",
     "url": "/blog/san-diego"
   },
   {
@@ -27,6 +31,8 @@
     "title": "Santa Barbara",
     "place": "Santa Monica to Santa Barbara",
     "detail": "Coastal run from Santa Monica up through Malibu, Carpinteria, and into Santa Barbara, with a Falcon launch overhead and natural tar on my shoes.",
+    "stats": "52.1 mi · 1,634 ft",
+    "hqActivityId": "o2t9ip0j1q4909qohwan",
     "url": "/blog/santa-barbara"
   },
   {

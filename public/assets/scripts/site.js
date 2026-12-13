@@ -405,18 +405,17 @@
     warmLink(e.target && e.target.closest && e.target.closest('a[href^="/"]'))
   }, { passive: true, capture: true })
 
-  // <hq-activity-chart> and <hq-weight-chart> (on /wip) are HQ.training's web
-  // components. Each one's script comes from the HQ.training origin in the
-  // element's `api` attribute, and only once a page actually has one, which
-  // is why it is loaded from here rather than pushed by the page: a pushed
-  // script does not run on client-side navigation.
+  // <hq-activity-chart>, <hq-weight-chart>, and <hq-activity-card> are
+  // HQ.training's web components. Each script loads from the element's `api`
+  // origin only once a page actually contains that element, so it works across
+  // SPA navigations without adding weight to other pages.
   function loadHqCharts() {
-    ['hq-activity-chart', 'hq-weight-chart'].forEach(function (tag) {
+    ['hq-activity-chart', 'hq-weight-chart', 'hq-activity-card'].forEach(function (tag) {
       if (window.customElements && window.customElements.get(tag)) return
-      var chart = document.querySelector(tag)
-      if (!chart || document.querySelector('script[data-' + tag + ']')) return
+      var el = document.querySelector(tag)
+      if (!el || document.querySelector('script[data-' + tag + ']')) return
       var script = document.createElement('script')
-      script.src = (chart.getAttribute('api') || 'https://hq.training').replace(/\/$/, '') + '/assets/scripts/' + tag + '.js'
+      script.src = (el.getAttribute('api') || 'https://hq.training').replace(/\/$/, '') + '/assets/scripts/' + tag + '.js'
       script.defer = true
       script.setAttribute('data-' + tag, '')
       document.head.appendChild(script)

@@ -21,11 +21,13 @@ route.get('/', () => response.text('hello world'))
 // anonymous, no session is involved. The action rate-limits and honeypots.
 route.post('/blog/{slug}/comments', 'Actions/Blog/CommentStoreAction').skipCsrf()
 
-// The HQ.training charts on /wip, code and SVG, cached (an SVG for a day).
-// The page sets each chart's `api` to /api/hq, so these mirror HQ.training's
-// paths: /assets/scripts and the /assets/elements modules they import.
+// The HQ.training charts and activity cards, code and media, cached.
+// The pages set each element's `api` to /api/hq, so these mirror HQ.training's
+// paths: /assets/scripts, /assets/elements (plus chunks), /api/embed, and /api/a.
+route.get('/hq/assets/elements/chunks/{file}', 'Actions/Hq/HqEmbedAction')
 route.get('/hq/assets/{folder}/{file}', 'Actions/Hq/HqEmbedAction')
 route.get('/hq/api/embed/{kind}/{file}', 'Actions/Hq/HqEmbedAction')
+route.get('/hq/api/a/{id}/{file}', 'Actions/Hq/HqEmbedAction')
 
 // `/coming-soon` is served as an STX view from
 // `storage/framework/defaults/resources/views/coming-soon.stx`. The

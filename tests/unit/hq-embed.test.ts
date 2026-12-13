@@ -7,9 +7,10 @@ describe('HQ embed query normalization', () => {
     expect(normalizeEmbedQuery('', true)).toBe('')
   })
 
-  it('keeps allowlisted SVG parameters in canonical sorted order', () => {
+  it('keeps allowlisted SVG and activity map parameters in canonical sorted order', () => {
     expect(normalizeEmbedQuery('?year=2026&width=757&theme=dark', false)).toBe('?theme=dark&width=757&year=2026')
     expect(normalizeEmbedQuery('?theme=dark&year=2026&width=757', false)).toBe('?theme=dark&width=757&year=2026')
+    expect(normalizeEmbedQuery('?units=imperial&theme=light&profile=true&render=5', false)).toBe('?profile=true&render=5&theme=light&units=imperial')
   })
 
   it('drops unknown or oversized query parameters from SVG embeds', () => {

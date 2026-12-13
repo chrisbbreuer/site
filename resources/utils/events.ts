@@ -17,6 +17,8 @@ export interface SiteEvent {
   title: string
   place?: string
   detail?: string
+  stats?: string
+  hqActivityId?: string
   url?: string
 }
 
