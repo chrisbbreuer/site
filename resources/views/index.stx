@@ -19,8 +19,8 @@ const posts = blogPosts()
 @layout('layouts/site')
 
 @section('content')
-  <h1 class="page-title">Software engineer, <br class="title-break">founder, trail runner.</h1>
-  <p class="home-lead page-lead">I build open-source tools and apps. I write about software, skyrunning, and life with Mo, my Kangal.</p>
+  <h1 class="page-title">Software engineer, <br class="title-break">founder, trail runner</h1>
+  <p class="home-lead page-lead">I build open-source tools and apps. I write about software, skyrunning, and life with Mo, our Kangal.</p>
   <div class="home-links">
     <a href="/blog">Read the blog <span aria-hidden="true">→</span></a>
     <a href="/apps">Explore the apps <span aria-hidden="true">→</span></a>
