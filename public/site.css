@@ -36,6 +36,8 @@
   --text-3: #6b6b6b;
   --divider: #e4e4e4;
   --code-bg: #efefef;
+  --focus-ring: rgba(17, 17, 17, 0.14);
+  --focus-border: #555555;
 }
 
 :root[data-theme='dark'] {
@@ -47,6 +49,8 @@
   --text-3: #8a8a8a;
   --divider: #242424;
   --code-bg: #1a1a1a;
+  --focus-ring: rgba(237, 237, 237, 0.18);
+  --focus-border: #a8a8a8;
 }
 
 * { box-sizing: border-box; }
@@ -77,20 +81,48 @@ body {
 
 a { color: var(--text-1); }
 
+/* Programmatic focus targets (like <main id="main-content" tabindex="-1"> after
+   skip-link or SPA navigation) should never draw a box around the whole page. */
+main:focus,
+main:focus-visible,
+[tabindex='-1']:focus,
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 a:focus-visible,
 button:focus-visible,
-[tabindex]:focus-visible { outline: 2px solid var(--text-1); outline-offset: 4px; }
+[tabindex]:not([tabindex='-1']):focus-visible {
+  outline: 1.5px solid var(--focus-border);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.icon-btn:focus-visible,
+.proj-chip:focus-visible,
+.blog-chip:focus-visible,
+.blog-reset:focus-visible,
+.proj-reset:focus-visible,
+.post-tag:focus-visible {
+  border-radius: 999px;
+}
 
 .skip-link {
   position: fixed;
   top: 0.75rem;
   left: 1.25rem;
   z-index: 20;
-  padding: 0.5rem 0.75rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.8rem;
+  color: var(--text-1);
   background: var(--bg);
+  border: 1px solid var(--focus-border);
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
   transform: translateY(-200%);
 }
-.skip-link:focus { transform: none; }
+.skip-link:focus { transform: none; outline: none; }
 
 /* ── Masthead ───────────────────────────────────────────────────────────── */
 .masthead {
@@ -133,7 +165,9 @@ button:focus-visible,
 .masthead nav a[aria-current='page'] {
   color: var(--text-1);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+  text-decoration-skip-ink: auto;
 }
 /* Round icon buttons at the end of the masthead: GitHub, then the theme toggle. */
 .icon-btn {
@@ -503,9 +537,9 @@ main { padding: 3.5rem 0 2rem; }
 .comment-form textarea { resize: vertical; min-height: 7.5rem; line-height: 1.6; }
 .comment-form input:focus,
 .comment-form textarea:focus {
-  outline: 2px solid var(--text-1);
-  outline-offset: 1px;
-  border-color: var(--text-1);
+  outline: none;
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 /* Off-screen rather than display:none, which some bots skip filling in. */
 .comment-form .comment-honeypot {
@@ -745,9 +779,9 @@ main { padding: 3.5rem 0 2rem; }
 }
 .subscribe input[type='email']::placeholder { color: var(--text-3); }
 .subscribe input[type='email']:focus {
-  outline: 2px solid var(--text-1);
-  outline-offset: 1px;
-  border-color: var(--text-1);
+  outline: none;
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 .subscribe button {
   padding: 0.55rem 1.1rem;
@@ -927,9 +961,9 @@ html > #stx-router-progress {
 }
 .proj-search::placeholder { color: var(--text-3); }
 .proj-search:focus {
-  outline: 2px solid var(--text-1);
-  outline-offset: 1px;
-  border-color: var(--text-1);
+  outline: none;
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 .proj-status {
   font-family: var(--font-mono);
@@ -1033,7 +1067,7 @@ html > #stx-router-progress {
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
 .gallery-item:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); }
-.gallery-item:focus-visible { outline: 2px solid var(--text-1); outline-offset: 2px; }
+.gallery-item:focus-visible { outline: 1.5px solid var(--focus-border); outline-offset: 2px; }
 .gallery-item img {
   width: 100%;
   height: auto;
