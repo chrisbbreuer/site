@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HQ Orgs">
+  <rect width="512" height="512" rx="116" fill="#0c0d10"/>
+  <g fill="none" stroke="#f6f5f1" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 140V312"/>
+    <path d="M128 262a50 50 0 0 1 100 0V312"/>
+    <circle cx="338" cy="262" r="50"/>
+    <path d="M388 262V384"/>
+  </g>
+  <g>
+    <rect x="110" y="368" width="20" height="20" rx="6" fill="#e11d48"/>
+    <rect x="138" y="368" width="20" height="20" rx="6" fill="#047857"/>
+    <rect x="166" y="368" width="20" height="20" rx="6" fill="#2563eb"/>
+    <rect x="194" y="368" width="20" height="20" rx="6" fill="#059669"/>
+    <rect x="222" y="368" width="20" height="20" rx="6" fill="#c73e2c"/>
+    <rect x="250" y="368" width="20" height="20" rx="6" fill="#126d60"/>
+    <rect x="278" y="368" width="20" height="20" rx="6" fill="#0d7377"/>
+  </g>
+</svg>

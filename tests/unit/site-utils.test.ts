@@ -100,7 +100,13 @@ describe('portfolio featured items', () => {
       expect(item.icon.startsWith('/images/apps/')).toBe(true)
       expect(existsSync(join(process.cwd(), 'public', item.icon))).toBe(true)
       expect(item.text).not.toMatch(/[\u2013\u2014]/)
+      if (item.github)
+        expect(item.github.startsWith('https://github.com/')).toBe(true)
     }
+    const appNames = new Set(allApps.map(item => item.name))
+    for (const required of ['HQ Suite', 'CommsHQ', 'HQ.support', 'StatusHQ', 'LogHQ', 'BugHQ', 'AnalyticsHQ', 'ReportsHQ', 'MapsHQ', 'Library'])
+      expect(appNames.has(required)).toBe(true)
+    expect(appNames.has('Kept')).toBe(false)
     expect(featuredMacApps.length).toBeGreaterThanOrEqual(5)
   })
 })

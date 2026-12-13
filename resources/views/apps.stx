@@ -1,16 +1,17 @@
 <script server>
 const path = require('node:path')
-const { macApps, webApps, devApps, allApps } = require(path.join(process.cwd(), 'resources/utils/portfolio.ts'))
+const { hqApps, macApps, webApps, devApps, allApps } = require(path.join(process.cwd(), 'resources/utils/portfolio.ts'))
 
 const title = 'Apps - Chris Breuer'
-const description = 'The apps Chris Breuer builds, from SystemCleaner, Scout, Hush, and Uplink on the Mac to HQ.training, Wildloop, and the HQ suite.'
+const description = 'The apps we build across Stacks and HQ Orgs, from the HQ Suite (CommsHQ, HQ.support, StatusHQ, LogHQ, BugHQ, AnalyticsHQ, ReportsHQ, MapsHQ) to native Mac and web apps.'
 const activeNav = 'apps'
 const pagePath = '/apps'
 
 const sections = [
+  { id: 'hq', label: 'HQ Suite', items: hqApps },
   { id: 'mac', label: 'Mac apps', items: macApps },
   { id: 'web', label: 'Web and mobile apps', items: webApps },
-  { id: 'dev', label: 'For people who ship', items: devApps },
+  { id: 'dev', label: 'Developer tools', items: devApps },
 ]
 
 const requestedCategory = typeof query === 'object' && query ? String(query.category || '').toLowerCase() : ''
@@ -23,8 +24,8 @@ const totalCount = allApps.length
 @section('content')
   <h1 class="page-title">Apps.</h1>
   <p class="page-lead">
-    {{ totalCount }} apps I build for the Mac, for the web, and for people who ship software.
-    Many of them run on <a href="/stacks">Stacks</a> and <a href="https://github.com/craft-native/craft">Craft</a>.
+    {{ totalCount }} apps we build for the Mac, for the web, and for teams shipping software.
+    Most of them are open source and run on <a href="/stacks">Stacks</a> and <a href="https://github.com/craft-native/craft">Craft</a>.
   </p>
 
   <div class="apps-filter">
@@ -44,17 +45,27 @@ const totalCount = allApps.length
       </h2>
       <div class="app-grid">
         @foreach (section.items as app)
-          <a class="app-card" href="{{ app.url }}" target="_blank" rel="noopener noreferrer">
+          <article class="app-card">
             <img class="app-icon" src="{{ app.icon }}" alt="{{ app.name }} app icon" width="44" height="44" loading="lazy" decoding="async">
             <div class="app-card-body">
               <div class="app-card-head">
-                <h3 class="app-card-name">{{ app.name }}</h3>
+                <h3 class="app-card-name">
+                  <a class="app-card-primary" href="{{ app.url }}" target="_blank" rel="noopener noreferrer">{{ app.name }}</a>
+                </h3>
                 <span class="app-card-arrow" aria-hidden="true">↗</span>
               </div>
-              <p class="app-card-meta">{{ app.platform }}@if (app.host) · {{ app.host }}@endif</p>
+              <p class="app-card-meta">{{ app.platform }}@if (app.host && app.host !== 'github.com') · {{ app.host }}@endif</p>
               <p class="app-card-desc">{{ app.text }}</p>
+              @if (app.github)
+                <div class="app-card-links">
+                  <a class="app-card-repo" href="{{ app.github }}" target="_blank" rel="noopener noreferrer" aria-label="{{ app.name }} on GitHub">
+                    <span class="i-hugeicons-github" aria-hidden="true"></span>
+                    <span>{{ app.repoSlug || 'GitHub' }}</span>
+                  </a>
+                </div>
+              @endif
             </div>
-          </a>
+          </article>
         @endforeach
       </div>
     </section>
@@ -62,7 +73,7 @@ const totalCount = allApps.length
 
   <h2 class="section-label">The tooling underneath</h2>
   <p class="empty-note">
-    Browse the <a href="/projects">open-source catalog</a> for the libraries behind these apps,
-    including stx, the Bun query builder, ts-cloud, and the image and video codecs.
+    Browse the <a href="/projects">open-source catalog</a> for the libraries we build behind these apps,
+    including stx, the Bun query builder, ts-cloud, and our image and video codecs.
   </p>
 @endsection

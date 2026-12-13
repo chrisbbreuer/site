@@ -6,7 +6,7 @@ const { featuredMacApps, featuredPlatforms, featuredLibraries, allApps } = requi
 const totalAppsCount = allApps.length
 
 const title = 'Chris Breuer - Software engineer, founder & trail runner'
-const description = 'Chris Breuer builds Stacks, open-source TypeScript libraries, and Mac apps including SystemCleaner, Scout, Hush, and Uplink. He writes about software and skyrunning.'
+const description = 'Chris Breuer and team build Stacks, open-source TypeScript libraries, the HQ Suite, and Mac apps including SystemCleaner, Scout, Hush, and Uplink. Notes on software and skyrunning.'
 const activeNav = ''
 const pagePath = '/'
 
@@ -21,7 +21,7 @@ const posts = blogPosts()
 
 @section('content')
   <h1 class="page-title">Software engineer, <br class="title-break">founder, trail runner</h1>
-  <p class="home-lead page-lead">I build open-source tools and apps. I write about software, skyrunning, and life with Mo, our Kangal.</p>
+  <p class="home-lead page-lead">We build open-source tools and apps. I write about software, skyrunning, and life with Buddy, Mo and Lulu.</p>
   <div class="home-links">
     <a href="/blog">Read the blog <span aria-hidden="true">→</span></a>
     <a href="/apps">Explore the apps <span aria-hidden="true">→</span></a>
@@ -30,16 +30,23 @@ const posts = blogPosts()
   <h2 class="section-label">Mac apps</h2>
   <div class="home-app-grid">
     @foreach (featuredMacApps as app)
-      <a class="home-app-card" href="{{ app.url }}" target="_blank" rel="noopener noreferrer">
+      <article class="home-app-card">
         <img class="app-icon app-icon--sm" src="{{ app.icon }}" alt="{{ app.name }} app icon" width="36" height="36" loading="lazy" decoding="async">
         <div class="home-app-body">
           <div class="home-app-head">
-            <span class="home-app-name">{{ app.name }}</span>
-            <span class="app-card-arrow" aria-hidden="true">↗</span>
+            <a class="app-card-primary home-app-name" href="{{ app.url }}" target="_blank" rel="noopener noreferrer">{{ app.name }}</a>
+            <div class="home-app-actions">
+              @if (app.github)
+                <a class="home-app-repo" href="{{ app.github }}" target="_blank" rel="noopener noreferrer" aria-label="{{ app.name }} on GitHub" title="GitHub: {{ app.repoSlug }}">
+                  <span class="i-hugeicons-github" aria-hidden="true"></span>
+                </a>
+              @endif
+              <span class="app-card-arrow" aria-hidden="true">↗</span>
+            </div>
           </div>
           <p class="home-app-desc">{{ app.text }}</p>
         </div>
-      </a>
+      </article>
     @endforeach
   </div>
   <p class="section-more"><a href="/apps">See all {{ totalAppsCount }} apps <span aria-hidden="true">→</span></a></p>
@@ -56,7 +63,12 @@ const posts = blogPosts()
             <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.name }}</a>
           @endif
         </span>
-        <span class="entry-desc">{{ item.text }}</span>
+        <span class="entry-desc">
+          {{ item.text }}
+          @if (item.github)
+            <a class="entry-github" href="{{ item.github }}" target="_blank" rel="noopener noreferrer" aria-label="{{ item.name }} on GitHub"><span class="i-hugeicons-github" aria-hidden="true"></span> GitHub</a>
+          @endif
+        </span>
       </li>
     @endforeach
   </ul>
@@ -65,8 +77,13 @@ const posts = blogPosts()
   <ul class="entry-list">
     @foreach (featuredLibraries as library)
       <li>
-        <span class="entry-name"><a href="{{ library.url }}">{{ library.name }}</a></span>
-        <span class="entry-desc">{{ library.text }}</span>
+        <span class="entry-name"><a href="{{ library.url }}" target="_blank" rel="noopener noreferrer">{{ library.name }}</a></span>
+        <span class="entry-desc">
+          {{ library.text }}
+          @if (library.github && library.github !== library.url)
+            <a class="entry-github" href="{{ library.github }}" target="_blank" rel="noopener noreferrer" aria-label="{{ library.name }} on GitHub"><span class="i-hugeicons-github" aria-hidden="true"></span> GitHub</a>
+          @endif
+        </span>
       </li>
     @endforeach
   </ul>
