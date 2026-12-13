@@ -13,20 +13,24 @@ At the end of October I set out from Santa Monica on Friday night to run up the 
 
 ## A Falcon rocket over the ocean
 
-Not ten minutes into the run, I happened to look out over the Pacific and caught a Falcon rocket climbing through the dark sky above the water. Nothing I had checked ahead of time, just a bright plume moving across the coast while the legs were still fresh. It is the kind of thing that stamps a run in your memory before you have even warmed up.
+Not ten minutes into the run, I happened to look out over the Pacific and caught a Falcon 9 rocket climbing through the dark sky above the water. It turned out to be Starlink 15-18, lifting off from Vandenberg Space Force Base at 9:04 PM for the 700th Falcon 9 launch overall. Nothing I had checked ahead of time, just a bright plume moving across the coast while the legs were still fresh. It is the kind of thing that stamps a run in your memory before you have even warmed up.
+
+![A Falcon 9 exhaust plume glowing across the dark Southern California sky at dusk above the coastal foothills](/images/blog/santa-barbara/falcon-launch-lg.webp "A Falcon 9 plume over Southern California, for a clearer look than my phone managed at night (photo: Kevin Gill, CC BY 2.0)")
 
 <figure class="post-video">
   <video controls playsinline preload="metadata" poster="/images/blog/santa-barbara/falcon-launch-poster-lg.webp">
     <source src="/videos/blog/santa-barbara/falcon-launch.mp4" type="video/mp4">
   </video>
-  <figcaption>9:07 PM, a Falcon rocket climbing over the Pacific just after I started</figcaption>
+  <figcaption>9:07 PM, my phone clip from Santa Monica three minutes after liftoff</figcaption>
 </figure>
 
 ## The coast, and the Bel-Air Bay Club
 
 Before heading out, I wondered what the running conditions along the coast would actually be like. They turned out to be quite nice, much better than I expected.
 
-There was only one place that made passing on foot impossible: right by the Bel-Air Bay Club near Will Rogers State Beach. They make it so you cannot get through along the water, which means you "have to" take a big detour inland up through the hills and back down just to cover a short stretch of beach. You can see the loop Apple Maps drew for it below.
+There was only one place that tried to make passing on foot impossible: right by the Bel-Air Bay Club near Will Rogers State Beach. On the map, you cannot get through along the water, so Apple Maps tries to send you on a big inland detour up through the canyon and back down just to bypass their stretch of beach.
+
+Obviously I did not take the detour. I just found it pretty funny that a fancy private club like that would rather route people miles up into the hills than have anyone walking past their facilities.
 
 ![Apple Maps walking directions showing a wide inland loop up through Temescal Canyon and N Las Casas Ave around Will Rogers State Beach](/images/blog/santa-barbara/img-7118-lg.webp "9:52 PM, the detour around the Bel-Air Bay Club")
 
