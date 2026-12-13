@@ -4,7 +4,8 @@ description: The plan was 100 miles in four days. It became 65 miles in two, fro
 excerpt: 65 miles in two days, from downtown San Diego to La Jolla and Mission Beach, with a few lessons along the way.
 date: 2026-10-05
 author: Chris Breuer
-authorBio: Software engineer, founder of Stacks, ultra runner. Los Angeles based.
+authorBio: Software engineer, founder of Stacks, trail runner. Los Angeles based.
+tags: [running, california, wildloop]
 ---
 
 I planned to run 100 miles in San Diego over four days. I came home two days early, and I have been making up the difference at TriFit in Santa Monica since.

@@ -1,6 +1,6 @@
 <script server>
 const path = require('node:path')
-const { blogPosts } = require(path.join(process.cwd(), 'resources/utils/blog-posts.ts'))
+const { blogPosts, blogTags, filterPostsByTag, normalizeTag } = require(path.join(process.cwd(), 'resources/utils/blog-posts.ts'))
 
 const title = 'Blog - Chris Breuer'
 const description = 'Chris Breuer on developer and agentic tooling, on skyrunning and long days in the mountains, and on the places the two turn out to be the same problem.'
@@ -11,6 +11,13 @@ const pagePath = '/blog'
 // parsed with our homegrown @stacksjs/ts-md (frontmatter + render). No
 // BunPress. The framework yields /blog to this view because it exists.
 const posts = blogPosts()
+const tags = blogTags(posts)
+const activeTag = typeof query === 'object' && query ? normalizeTag(query.tag) : ''
+const matchingPosts = activeTag ? filterPostsByTag(posts, activeTag) : posts
+const activeCountLabel = activeTag
+  ? `${matchingPosts.length} of ${posts.length} ${matchingPosts.length === 1 ? 'post' : 'posts'} tagged #${activeTag}`
+  : ''
+const hasMatches = matchingPosts.length > 0
 </script>
 
 @layout('layouts/site')
@@ -22,10 +29,27 @@ const posts = blogPosts()
   </p>
 
   @if (posts.length > 0)
+    @if (tags.length > 0)
+      <div class="blog-filter">
+        <div class="blog-chips" role="group" aria-label="Filter posts by tag">
+          <button type="button" class="blog-chip{{ activeTag ? '' : ' is-active' }}" data-tag="" aria-pressed="{{ activeTag ? 'false' : 'true' }}">All <span class="chip-count">{{ posts.length }}</span></button>
+          @foreach (tags as tag)
+            <button type="button" class="blog-chip{{ activeTag === tag.name ? ' is-active' : '' }}" data-tag="{{ tag.name }}" aria-pressed="{{ activeTag === tag.name ? 'true' : 'false' }}">{{ tag.name }} <span class="chip-count">{{ tag.count }}</span></button>
+          @endforeach
+        </div>
+        <div class="blog-filter-meta">
+          <span class="blog-status" role="status" aria-live="polite"@if (!activeTag) hidden@endif>{{ activeCountLabel }}</span>
+          <button type="button" class="blog-reset"@if (!activeTag) hidden@endif>Show all</button>
+        </div>
+      </div>
+    @endif
+
+    <p class="blog-empty"@if (hasMatches) hidden@endif>No posts tagged with that yet.</p>
+
     <ul class="post-index post-list">
       @foreach (posts as post)
-        <li>
-          <a href="/blog/{{ post.slug }}">
+        <li data-tags="{{ post.tags.join(' ') }}"@if (activeTag && !post.tags.includes(activeTag)) hidden@endif>
+          <a class="post-row-link" href="/blog/{{ post.slug }}">
             <div class="post-main">
               <h2 class="post-title">{{ post.title }}</h2>
               @if (post.excerpt)<span class="post-excerpt">{{ post.excerpt }}</span>@endif
@@ -33,6 +57,13 @@ const posts = blogPosts()
             </div>
             <time class="post-date" datetime="{{ post.date }}">{{ post.longDate }}</time>
           </a>
+          @if (post.tags.length > 0)
+            <div class="post-tags post-row-tags" aria-label="Tags">
+              @foreach (post.tags as tag)
+                <a class="post-tag{{ activeTag === tag ? ' is-active' : '' }}" href="/blog?tag={{ tag }}" data-blog-tag="{{ tag }}">#{{ tag }}</a>
+              @endforeach
+            </div>
+          @endif
         </li>
       @endforeach
     </ul>

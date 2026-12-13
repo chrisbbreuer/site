@@ -4,7 +4,8 @@ description: A weekend up South Mount Hawkins with Mo, 500 pushups and interval 
 excerpt: A night on South Mount Hawkins with Mo, 500 pushups near the summit, and a golden Harvest Moon.
 date: 2026-09-27
 author: Chris Breuer
-authorBio: Software engineer, founder of Stacks, ultra runner. Los Angeles based.
+authorBio: Software engineer, founder of Stacks, trail runner. Los Angeles based.
+tags: [running, california, mountains, hq-training]
 ---
 
 We just got back from South Mount Hawkins in the San Gabriels. Mo came along, and I turned the top of the mountain into a gym for a while.

@@ -28,6 +28,100 @@
     }
   }
 
+  function initBlogFilter() {
+    var bar = document.querySelector('.blog-filter')
+    var list = document.querySelector('.post-index')
+    if (!bar || !list || bar.__wired) return
+    bar.__wired = true
+
+    var chips = Array.prototype.slice.call(bar.querySelectorAll('.blog-chip[data-tag]'))
+    var items = Array.prototype.slice.call(list.querySelectorAll('li[data-tags]'))
+    var rowTags = Array.prototype.slice.call(list.querySelectorAll('.post-tag[data-blog-tag]'))
+    var status = bar.querySelector('.blog-status')
+    var resetBtn = bar.querySelector('.blog-reset')
+    var empty = document.querySelector('.blog-empty')
+    var totalCount = items.length
+    var activeTag = ''
+
+    function normalize(value) {
+      return String(value || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[\s_]+/g, '-')
+        .replace(/[^a-z0-9-]/g, '')
+        .replace(/-+/g, '-')
+        .replace(/^-+|-+$/g, '')
+    }
+
+    function syncUrl() {
+      if (!window.URLSearchParams || !history.replaceState) return
+      var params = new URLSearchParams(location.search)
+      if (activeTag) params.set('tag', activeTag)
+      else params.delete('tag')
+      var qs = params.toString()
+      var next = location.pathname + (qs ? '?' + qs : '') + location.hash
+      if (next !== location.pathname + location.search + location.hash) {
+        history.replaceState(history.state, '', next)
+      }
+    }
+
+    function apply(tag, updateUrl) {
+      activeTag = normalize(tag)
+      var filtering = activeTag !== ''
+      chips.forEach(function (chip) {
+        var isMatch = (chip.getAttribute('data-tag') || '') === activeTag
+        chip.classList.toggle('is-active', isMatch)
+        chip.setAttribute('aria-pressed', isMatch ? 'true' : 'false')
+      })
+      rowTags.forEach(function (link) {
+        link.classList.toggle('is-active', filtering && link.getAttribute('data-blog-tag') === activeTag)
+      })
+      var shown = 0
+      items.forEach(function (li) {
+        var tags = ' ' + (li.getAttribute('data-tags') || '') + ' '
+        var ok = !filtering || tags.indexOf(' ' + activeTag + ' ') !== -1
+        li.hidden = !ok
+        if (ok) shown++
+      })
+      if (empty) empty.hidden = !filtering || shown !== 0
+      if (status) {
+        status.hidden = !filtering
+        status.textContent = filtering
+          ? shown + ' of ' + totalCount + (shown === 1 ? ' post' : ' posts') + ' tagged #' + activeTag
+          : ''
+      }
+      if (resetBtn) resetBtn.hidden = !filtering
+      if (updateUrl !== false) syncUrl()
+    }
+
+    var initialTag = ''
+    if (window.URLSearchParams) {
+      initialTag = normalize(new URLSearchParams(location.search).get('tag') || '')
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var next = chip.getAttribute('data-tag') || ''
+        apply(next && next === activeTag ? '' : next, true)
+      })
+    })
+    rowTags.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+        e.preventDefault()
+        var next = link.getAttribute('data-blog-tag') || ''
+        apply(next === activeTag ? '' : next, true)
+      })
+    })
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        apply('', true)
+        if (chips[0]) chips[0].focus()
+      })
+    }
+    apply(initialTag, false)
+  }
+
   function initProjectFilter() {
     var bar = document.querySelector('.proj-filter')
     if (!bar || bar.__wired) return
@@ -424,6 +518,7 @@
 
   function init() {
     updateNav()
+    initBlogFilter()
     initProjectFilter()
     initCodeCopy()
     initHeadingAnchors()

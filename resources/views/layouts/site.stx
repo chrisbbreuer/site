@@ -81,6 +81,9 @@ const ogImage = `${siteUrl}/images/og/${ogCard}.jpg`
 const ogArticleValue = typeof ogArticle === 'undefined' ? null : ogArticle
 const ogType = ogArticleValue && typeof ogArticleValue === 'object' ? 'article' : 'website'
 const ogPublished = ogType === 'article' ? String(ogArticleValue.published || '') : ''
+const ogTags = ogType === 'article' && Array.isArray(ogArticleValue.tags)
+  ? ogArticleValue.tags.filter(t => typeof t === 'string' && t)
+  : []
 
 // Structured data (JSON-LD): Person + WebSite on the homepage, BlogPosting on
 // articles. Escapes `<` so no title or excerpt can ever break out of <script>.
@@ -137,6 +140,7 @@ else if (!isNoIndex && ogType === 'article') {
   }
   if (ogPublished) articleLd.datePublished = ogPublished
   if (typeof ogArticleValue.words === 'number' && ogArticleValue.words > 0) articleLd.wordCount = ogArticleValue.words
+  if (ogTags.length > 0) articleLd.keywords = ogTags.join(', ')
   jsonLd = safeJsonLd(articleLd)
 }
 </script>
@@ -177,6 +181,9 @@ else if (!isNoIndex && ogType === 'article') {
     <meta property="article:author" content="Chris Breuer">
     <meta name="author" content="Chris Breuer">
   @endif
+  @foreach (ogTags as tag)
+    <meta property="article:tag" content="{{ tag }}">
+  @endforeach
   @if (jsonLd)
     <script type="application/ld+json">{!! jsonLd !!}</script>
   @endif

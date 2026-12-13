@@ -4,7 +4,8 @@ description: Fifteen years of building developer and agentic tooling, two years 
 excerpt: Building Stacks, training for 2,650 miles on the Pacific Crest Trail, and learning to pace both.
 date: 2026-09-22
 author: Chris Breuer
-authorBio: Software engineer, founder of Stacks, ultra runner. Los Angeles based.
+authorBio: Software engineer, founder of Stacks, trail runner. Los Angeles based.
+tags: [engineering, open-source, stacks, running]
 ---
 
 This is the post that should have existed first, so it is the one I have been putting off.

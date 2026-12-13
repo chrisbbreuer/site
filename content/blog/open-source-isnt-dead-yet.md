@@ -4,7 +4,8 @@ description: AI makes trusted, efficient open-source abstractions more valuable.
 excerpt: The more code agents use, the more I want shared solutions that humans have reviewed and can keep maintaining.
 date: 2026-10-10
 author: Chris Breuer
-authorBio: Software engineer, founder of Stacks, ultra runner. Los Angeles based.
+authorBio: Software engineer, founder of Stacks, trail runner. Los Angeles based.
+tags: [open-source, ai, engineering]
 ---
 
 I agree with much of James Ross's [Open Source as We Know It Is Dead](https://jross.me/open-source-as-we-know-it-is-dead/). Generating a contribution has become cheap. Deciding whether to trust it still asks for somebody's time. A maintainer dealing with a pile of plausible-looking changes has every reason to put a limit on that work.
