@@ -226,6 +226,7 @@ export default new Action({
       if (path === '/assets/elements/hq-activity-card.js' && target.fallbackPath && existsSync(target.fallbackPath)) {
         const text = new TextDecoder().decode(entry.body)
         if (!text.includes('data-resolved-theme')) {
+          cache.delete(url)
           const fallback = fallbackResponse(target)
           if (fallback)
             return fallback
