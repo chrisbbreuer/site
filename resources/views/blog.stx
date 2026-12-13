@@ -58,7 +58,7 @@ const hasMatches = matchingPosts.length > 0
             <time class="post-date" datetime="{{ post.date }}">{{ post.longDate }}</time>
           </a>
           @if (post.tags.length > 0)
-            <div class="post-tags post-row-tags" aria-label="Tags">
+            <div class="post-row-tags post-tags" aria-label="Tags">
               @foreach (post.tags as tag)
                 <a class="post-tag{{ activeTag === tag ? ' is-active' : '' }}" href="/blog?tag={{ tag }}" data-blog-tag="{{ tag }}">#{{ tag }}</a>
               @endforeach

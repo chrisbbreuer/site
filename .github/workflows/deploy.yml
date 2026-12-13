@@ -87,6 +87,12 @@ jobs:
           DOTENV_PRIVATE_KEY_PRODUCTION: ${{ secrets.DOTENV_PRIVATE_KEY_PRODUCTION }}
         run: ./buddy deploy --prod --yes
 
+      - name: Purge Cloudflare edge cache
+        env:
+          APP_ENV: production
+          DOTENV_PRIVATE_KEY_PRODUCTION: ${{ secrets.DOTENV_PRIVATE_KEY_PRODUCTION }}
+        run: bun scripts/purge-cloudflare.ts
+
       # A release warms its stx image caches before it can answer anything, and
       # a single request right after the cutover judges the site on the worst
       # moment of its life. Those caches live in shared/ now, so the warm pass

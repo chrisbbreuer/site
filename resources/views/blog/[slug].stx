@@ -97,7 +97,7 @@ const ogArticle = post && post.date
           <p class="post-meta">{{ post.author }} · <time datetime="{{ post.date }}">{{ post.longDate }}</time> · {{ post.stats }}</p>
         @endif
         @if (post.tags && post.tags.length > 0)
-          <ul class="post-tags post-header-tags" aria-label="Tags">
+          <ul class="post-header-tags post-tags" aria-label="Tags">
             @foreach (post.tags as tag)
               <li><a class="post-tag" href="/blog?tag={{ tag }}">#{{ tag }}</a></li>
             @endforeach

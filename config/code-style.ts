@@ -94,9 +94,10 @@ const config: PickierOptions = {
     // Generated scaffolds copied into pantry, out of project control
     '**/pantry/**',
     // Hand-written browser scripts served verbatim from public/ (incl. the
-    // vendored SplatHash decoder), not part of the TS build graph, and
-    // pickier lints but won't --fix them.
+    // vendored SplatHash decoder) and prebuilt HQ.training custom element
+    // fallbacks, not part of the TS build graph.
     '**/public/assets/scripts/**',
+    '**/public/assets/hq/**',
   ],
 }
 
