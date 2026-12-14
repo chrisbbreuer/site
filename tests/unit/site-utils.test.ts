@@ -96,6 +96,22 @@ describe('portfolio featured items', () => {
       expect(item.url.startsWith('https://')).toBe(true)
       expect(item.text).not.toMatch(/[\u2013\u2014]/)
     }
+    const slugs = new Set<string>()
+    for (const item of allApps) {
+      expect(item.slug).toMatch(/^[a-z0-9-]+$/)
+      expect(slugs.has(item.slug)).toBe(false)
+      slugs.add(item.slug)
+      expect(item.overview.length).toBeGreaterThan(0)
+      expect(item.highlights.length).toBeGreaterThan(0)
+      for (const shot of item.screenshots) {
+        expect(existsSync(join(process.cwd(), 'public', shot.src))).toBe(true)
+        expect(shot.alt).not.toMatch(/[\u2013\u2014]/)
+        if (shot.caption)
+          expect(shot.caption).not.toMatch(/[\u2013\u2014]/)
+      }
+      for (const para of [...item.overview, ...item.highlights])
+        expect(para).not.toMatch(/[\u2013\u2014]/)
+    }
     for (const item of [...allApps, ...featuredPlatforms]) {
       expect(item.icon.startsWith('/images/apps/')).toBe(true)
       expect(existsSync(join(process.cwd(), 'public', item.icon))).toBe(true)
@@ -104,9 +120,13 @@ describe('portfolio featured items', () => {
         expect(item.github.startsWith('https://github.com/')).toBe(true)
     }
     const appNames = new Set(allApps.map(item => item.name))
-    for (const required of ['HQ Suite', 'CommsHQ', 'HQ.support', 'StatusHQ', 'LogHQ', 'BugHQ', 'AnalyticsHQ', 'ReportsHQ', 'MapsHQ', 'Library'])
+    for (const required of ['HQ Suite', 'CommsHQ', 'HQ.support', 'StatusHQ', 'LogHQ', 'BugHQ', 'AnalyticsHQ', 'ReportsHQ', 'MapsHQ', 'Dakine', 'OpenFarm.ing', 'Stacks Dashboard'])
       expect(appNames.has(required)).toBe(true)
     expect(appNames.has('Kept')).toBe(false)
+    expect(appNames.has('Library')).toBe(false)
+    const comingSoonNames = new Set(allApps.filter(item => item.comingSoon).map(item => item.name))
+    for (const soon of ['Cursio', 'Buddy Wheels', 'Texts', 'Near', 'VPN'])
+      expect(comingSoonNames.has(soon)).toBe(true)
     expect(featuredMacApps.length).toBeGreaterThanOrEqual(5)
   })
 })

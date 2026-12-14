@@ -34,14 +34,19 @@ const posts = blogPosts()
         <img class="app-icon app-icon--sm" src="{{ app.icon }}" alt="{{ app.name }} app icon" width="36" height="36" loading="lazy" decoding="async">
         <div class="home-app-body">
           <div class="home-app-head">
-            <a class="app-card-primary home-app-name" href="{{ app.url }}" target="_blank" rel="noopener noreferrer">{{ app.name }}</a>
+            <div class="app-card-title-wrap">
+              <a class="app-card-primary home-app-name" href="/apps/{{ app.slug }}">{{ app.name }}</a>
+              @if (app.comingSoon)
+                <span class="status-badge">Coming soon</span>
+              @endif
+            </div>
             <div class="home-app-actions">
               @if (app.github)
                 <a class="home-app-repo" href="{{ app.github }}" target="_blank" rel="noopener noreferrer" aria-label="{{ app.name }} on GitHub" title="GitHub: {{ app.repoSlug }}">
                   <span class="i-hugeicons-github" aria-hidden="true"></span>
                 </a>
               @endif
-              <span class="app-card-arrow" aria-hidden="true">↗</span>
+              <span class="app-card-arrow" aria-hidden="true">→</span>
             </div>
           </div>
           <p class="home-app-desc">{{ app.text }}</p>
@@ -64,6 +69,9 @@ const posts = blogPosts()
           @endif
         </span>
         <span class="entry-desc">
+          @if (item.comingSoon)
+            <span class="status-badge status-badge--inline">Coming soon</span>
+          @endif
           {{ item.text }}
           @if (item.github)
             <a class="entry-github" href="{{ item.github }}" target="_blank" rel="noopener noreferrer" aria-label="{{ item.name }} on GitHub"><span class="i-hugeicons-github" aria-hidden="true"></span> GitHub</a>

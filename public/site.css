@@ -686,6 +686,11 @@ main { padding: 3.5rem 0 2rem; }
   background: var(--bg-soft);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(128, 128, 128, 0.16);
 }
+.app-icon--lg {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+}
 .app-icon--sm {
   width: 36px;
   height: 36px;
@@ -695,6 +700,34 @@ main { padding: 3.5rem 0 2rem; }
   width: 24px;
   height: 24px;
   border-radius: 6px;
+}
+
+.app-card-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 0.22rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--divider);
+  background: var(--bg-soft);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.status-badge--inline {
+  margin-right: 0.4rem;
+  vertical-align: middle;
 }
 
 .apps-filter {
@@ -971,9 +1004,169 @@ main { padding: 3.5rem 0 2rem; }
 
 @media (max-width: 640px) {
   .app-grid,
-  .home-app-grid {
+  .home-app-grid,
+  .app-shot-grid {
     grid-template-columns: 1fr;
   }
+  .app-detail-header {
+    align-items: flex-start;
+  }
+}
+
+/* ── App detail page (/apps/[slug]) ─────────────────────────────────────── */
+.app-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 0.75rem;
+}
+.app-detail-head-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.app-detail-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.app-detail-title-row .page-title {
+  margin: 0;
+}
+.app-detail-meta {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-3);
+}
+.app-detail-meta a {
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--divider);
+}
+.app-detail-meta a:hover {
+  color: var(--text-1);
+  text-decoration-color: var(--text-1);
+}
+.app-detail-lead {
+  margin: 1.25rem 0 0;
+}
+.app-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.35rem 0 0;
+}
+.app-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.2;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--divider);
+  background: var(--bg);
+  color: var(--text-1);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.app-detail-btn:hover {
+  border-color: var(--text-3);
+  background: var(--bg-soft);
+}
+.app-detail-btn--primary {
+  background: var(--text-1);
+  border-color: var(--text-1);
+  color: var(--bg);
+}
+.app-detail-btn--primary:hover {
+  opacity: 0.9;
+  background: var(--text-1);
+  border-color: var(--text-1);
+  color: var(--bg);
+}
+.app-detail-btn [class^="i-"] {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.app-gallery {
+  margin: 2rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.app-shot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.app-shot {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.app-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--divider);
+  background: var(--bg-soft);
+}
+.app-shot figcaption,
+.app-embed-caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+.app-live-embed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.app-live-embed hq-activity-card {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+}
+.app-detail-section {
+  margin-top: 2rem;
+}
+.app-highlights {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  color: var(--text-2);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+.app-highlights li::marker {
+  color: var(--text-3);
+}
+.app-stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.app-stack li {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-2);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--divider);
+  background: var(--bg-soft);
 }
 
 /* ── Recent route map cards (home) ──────────────────────────────────────── */

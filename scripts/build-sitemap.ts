@@ -17,6 +17,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import process from 'node:process'
+import { allApps } from '../resources/utils/portfolio'
 
 const SITE = 'https://chrisbreuer.me'
 const root = join(import.meta.dir, '..')
@@ -79,6 +80,16 @@ if (existsSync(blogDir)) {
       priority: '0.6',
     })
   }
+}
+
+// App detail pages.
+const appsLastMod = fileLastMod('resources/utils/portfolio.ts', join(root, 'resources/utils/portfolio.ts'))
+for (const appItem of allApps) {
+  entries.push({
+    loc: `${SITE}/apps/${appItem.slug}`,
+    lastmod: appsLastMod,
+    priority: '0.7',
+  })
 }
 
 entries.sort((a, b) => a.loc.localeCompare(b.loc))

@@ -1,0 +1,161 @@
+<script server>
+const path = require('node:path')
+const { APP_CATEGORIES, findAppBySlug, adjacentApps } = require(path.join(process.cwd(), 'resources/utils/portfolio.ts'))
+
+const rawSlug = String((typeof params === 'object' && params && params.slug) || '').replace(/[^a-z0-9-]/gi, '').toLowerCase()
+const app = findAppBySlug(rawSlug)
+const adjacent = app ? adjacentApps(app.slug) : { previous: null, next: null }
+
+const categoryLabel = app ? APP_CATEGORIES[app.category] : ''
+const hasExternalSite = Boolean(app && app.url && app.url !== app.github)
+const leadShot = app && app.screenshots.length > 0 ? app.screenshots[0] : null
+const extraShots = app && app.screenshots.length > 1 ? app.screenshots.slice(1) : []
+
+const title = app ? `${app.name} - Apps - Chris Breuer` : 'App not found - Chris Breuer'
+const description = app ? app.text : 'App not found.'
+const activeNav = 'apps'
+const pagePath = `/apps/${rawSlug}`
+const noIndex = !app
+</script>
+
+@layout('layouts/site')
+
+@if (app && app.hqActivityId)
+  @push('scripts')
+    <script type="module" src="/api/hq/embed/hq-activity-card.js"></script>
+  @endpush
+@endif
+
+@section('content')
+  @if (app)
+    <article class="app-detail">
+      <a class="post-back" href="/apps">← Apps</a>
+
+      <header class="app-detail-header">
+        <img class="app-icon app-icon--lg" src="{{ app.icon }}" alt="{{ app.name }} app icon" width="64" height="64" decoding="async">
+        <div class="app-detail-head-body">
+          <div class="app-detail-title-row">
+            <h1 class="page-title">{{ app.name }}</h1>
+            @if (app.comingSoon)
+              <span class="status-badge">Coming soon</span>
+            @endif
+          </div>
+          <p class="app-detail-meta">
+            <a href="/apps?category={{ app.category }}">{{ categoryLabel }}</a>
+            · {{ app.platform }}
+            @if (hasExternalSite && app.host) · {{ app.host }}@endif
+          </p>
+        </div>
+      </header>
+
+      <p class="app-detail-lead page-lead">{{ app.text }}</p>
+
+      <div class="app-detail-actions">
+        @if (hasExternalSite)
+          <a class="app-detail-btn app-detail-btn--primary" href="{{ app.url }}" target="_blank" rel="noopener noreferrer">
+            {{ app.comingSoon ? 'Preview' : 'Visit' }} {{ app.host }}
+            <span aria-hidden="true">↗</span>
+          </a>
+        @endif
+        @if (app.github)
+          <a class="app-detail-btn{{ hasExternalSite ? '' : ' app-detail-btn--primary' }}" href="{{ app.github }}" target="_blank" rel="noopener noreferrer">
+            <span class="i-hugeicons-github" aria-hidden="true"></span>
+            <span>{{ app.repoSlug || 'View on GitHub' }}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        @endif
+      </div>
+
+      @if (leadShot || app.hqActivityId)
+        <section class="app-gallery" aria-label="Screenshots">
+          @if (leadShot)
+            <figure class="app-shot app-shot--lead">
+              <img src="{{ leadShot.src }}" alt="{{ leadShot.alt }}" loading="eager" decoding="async">
+              @if (leadShot.caption)<figcaption>{{ leadShot.caption }}</figcaption>@endif
+            </figure>
+          @endif
+
+          @if (app.hqActivityId)
+            <div class="app-live-embed">
+              <hq-activity-card
+                activity="{{ app.hqActivityId }}"
+                format="map"
+                theme="class"
+                units="imperial"
+                api="/api/hq"
+                href="https://hq.training/a/{{ app.hqActivityId }}"
+                target="_blank"
+                alt="Live HQ.training route map embed"
+                loading="lazy"
+              ></hq-activity-card>
+              <p class="app-embed-caption">Live interactive <code>&lt;hq-activity-card&gt;</code> web component streamed from HQ.training.</p>
+            </div>
+          @endif
+
+          @if (extraShots.length > 0)
+            <div class="app-shot-grid">
+              @foreach (extraShots as shot)
+                <figure class="app-shot">
+                  <img src="{{ shot.src }}" alt="{{ shot.alt }}" loading="lazy" decoding="async">
+                  @if (shot.caption)<figcaption>{{ shot.caption }}</figcaption>@endif
+                </figure>
+              @endforeach
+            </div>
+          @endif
+        </section>
+      @endif
+
+      <section class="app-detail-section">
+        <h2 class="section-label">Overview</h2>
+        <div class="prose">
+          @foreach (app.overview as paragraph)
+            <p>{{ paragraph }}</p>
+          @endforeach
+        </div>
+      </section>
+
+      @if (app.highlights.length > 0)
+        <section class="app-detail-section">
+          <h2 class="section-label">What it does</h2>
+          <ul class="app-highlights">
+            @foreach (app.highlights as item)
+              <li>{{ item }}</li>
+            @endforeach
+          </ul>
+        </section>
+      @endif
+
+      @if (app.stack.length > 0)
+        <section class="app-detail-section">
+          <h2 class="section-label">Built with</h2>
+          <ul class="app-stack" aria-label="Technology stack">
+            @foreach (app.stack as tech)
+              <li>{{ tech }}</li>
+            @endforeach
+          </ul>
+        </section>
+      @endif
+
+      @if (adjacent.previous || adjacent.next)
+        <nav class="post-navigation" aria-label="More apps">
+          @if (adjacent.previous)
+            <a href="/apps/{{ adjacent.previous.slug }}" rel="prev">
+              <span class="post-nav-label">Previous app</span>
+              <span>{{ adjacent.previous.name }}</span>
+            </a>
+          @endif
+          @if (adjacent.next)
+            <a href="/apps/{{ adjacent.next.slug }}" rel="next">
+              <span class="post-nav-label">Next app</span>
+              <span>{{ adjacent.next.name }}</span>
+            </a>
+          @endif
+        </nav>
+      @endif
+    </article>
+  @else
+    <a class="post-back" href="/apps">← Apps</a>
+    <h1 class="page-title">App not found.</h1>
+    <p class="page-lead">That app page does not exist. Head back to <a href="/apps">all apps</a>.</p>
+  @endif
+@endsection
