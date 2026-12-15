@@ -2,11 +2,11 @@
 const path = require('node:path')
 const { blogPosts } = require(path.join(process.cwd(), 'resources/utils/blog-posts.ts'))
 const { homeEvents } = require(path.join(process.cwd(), 'resources/utils/events.ts'))
-const { featuredMacApps, featuredPlatforms, featuredLibraries, allApps } = require(path.join(process.cwd(), 'resources/utils/portfolio.ts'))
+const { featuredApps, featuredPlatforms, featuredLibraries, allApps } = require(path.join(process.cwd(), 'resources/utils/portfolio.ts'))
 const totalAppsCount = allApps.length
 
 const title = 'Chris Breuer - Software engineer, founder & trail runner'
-const description = 'Chris Breuer and team build Stacks, open-source TypeScript libraries, the HQ Suite, and Mac apps including SystemCleaner, Scout, Hush, and Uplink. Notes on software and skyrunning.'
+const description = 'Chris Breuer and team build Stacks, open-source TypeScript libraries, the HQ Suite, and apps including SystemCleaner, Scout, Hush, Uplink, and Dakine. Notes on software and skyrunning.'
 const activeNav = ''
 const pagePath = '/'
 
@@ -26,35 +26,6 @@ const posts = blogPosts()
     <a href="/blog">Read the blog <span aria-hidden="true">→</span></a>
     <a href="/apps">Explore the apps <span aria-hidden="true">→</span></a>
   </div>
-
-  <h2 class="section-label">Mac apps</h2>
-  <div class="home-app-grid">
-    @foreach (featuredMacApps as app)
-      <article class="home-app-card">
-        <img class="app-icon app-icon--sm" src="{{ app.icon }}" alt="{{ app.name }} app icon" width="36" height="36" loading="lazy" decoding="async">
-        <div class="home-app-body">
-          <div class="home-app-head">
-            <div class="app-card-title-wrap">
-              <a class="app-card-primary home-app-name" href="/apps/{{ app.slug }}">{{ app.name }}</a>
-              @if (app.comingSoon)
-                <span class="status-badge">Coming soon</span>
-              @endif
-            </div>
-            <div class="home-app-actions">
-              @if (app.github)
-                <a class="home-app-repo" href="{{ app.github }}" target="_blank" rel="noopener noreferrer" aria-label="{{ app.name }} on GitHub" title="GitHub: {{ app.repoSlug }}">
-                  <span class="i-hugeicons-github" aria-hidden="true"></span>
-                </a>
-              @endif
-              <span class="app-card-arrow" aria-hidden="true">→</span>
-            </div>
-          </div>
-          <p class="home-app-desc">{{ app.text }}</p>
-        </div>
-      </article>
-    @endforeach
-  </div>
-  <p class="section-more"><a href="/apps">See all {{ totalAppsCount }} apps <span aria-hidden="true">→</span></a></p>
 
   <h2 class="section-label">Building</h2>
   <ul class="entry-list entry-list--icons">
@@ -80,6 +51,35 @@ const posts = blogPosts()
       </li>
     @endforeach
   </ul>
+
+  <h2 class="section-label">Apps</h2>
+  <div class="home-app-grid">
+    @foreach (featuredApps as app)
+      <article class="home-app-card">
+        <img class="app-icon app-icon--sm" src="{{ app.icon }}" alt="{{ app.name }} app icon" width="36" height="36" loading="lazy" decoding="async">
+        <div class="home-app-body">
+          <div class="home-app-head">
+            <div class="app-card-title-wrap">
+              <a class="app-card-primary home-app-name" href="/apps/{{ app.slug }}">{{ app.name }}</a>
+              @if (app.comingSoon)
+                <span class="status-badge">Coming soon</span>
+              @endif
+            </div>
+            <div class="home-app-actions">
+              @if (app.github)
+                <a class="home-app-repo" href="{{ app.github }}" target="_blank" rel="noopener noreferrer" aria-label="{{ app.name }} on GitHub" title="GitHub: {{ app.repoSlug }}">
+                  <span class="i-hugeicons-github" aria-hidden="true"></span>
+                </a>
+              @endif
+              <span class="app-card-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+          <p class="home-app-desc">{{ app.text }}</p>
+        </div>
+      </article>
+    @endforeach
+  </div>
+  <p class="section-more"><a href="/apps">See all {{ totalAppsCount }} apps <span aria-hidden="true">→</span></a></p>
 
   <h2 class="section-label">Libraries and tools</h2>
   <ul class="entry-list">

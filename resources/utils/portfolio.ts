@@ -43,7 +43,7 @@ export interface LibraryItem {
 
 export const APP_CATEGORIES: Record<AppItem['category'], string> = {
   hq: 'HQ Suite',
-  mac: 'Mac apps',
+  mac: 'Desktop apps',
   web: 'Web and mobile apps',
   dev: 'Developer tools',
 }
@@ -791,6 +791,7 @@ export const webApps: AppItem[] = [
     icon: '/images/apps/dakine.webp',
     platform: 'Web · macOS',
     category: 'web',
+    featured: true,
     text: 'Notes, todos, and shareable prompt libraries in a calm web app and native Mac app with subtle Hawaiian flair.',
     overview: [
       'Dakine (formerly Library) brings personal todos, fast markdown notes, and reusable AI prompt libraries together in one clean workspace across the web and macOS.',
@@ -1094,6 +1095,7 @@ export function adjacentApps(slug: string): { previous: AppItem | null, next: Ap
   }
 }
 
+export const featuredApps: AppItem[] = allApps.filter(item => item.featured)
 export const featuredMacApps: AppItem[] = macApps.filter(item => item.featured)
 
 export const featuredPlatforms: PlatformItem[] = [

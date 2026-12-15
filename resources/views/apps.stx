@@ -3,13 +3,13 @@ const path = require('node:path')
 const { hqApps, macApps, webApps, devApps, allApps } = require(path.join(process.cwd(), 'resources/utils/portfolio.ts'))
 
 const title = 'Apps - Chris Breuer'
-const description = 'The apps we build across Stacks and HQ Orgs, from the HQ Suite (CommsHQ, HQ.support, StatusHQ, LogHQ, BugHQ, AnalyticsHQ, ReportsHQ, MapsHQ) to Stacks Dashboard, OpenFarm.ing, Dakine, and native Mac apps.'
+const description = 'The apps we build across Stacks and HQ Orgs, from the HQ Suite (CommsHQ, HQ.support, StatusHQ, LogHQ, BugHQ, AnalyticsHQ, ReportsHQ, MapsHQ) to Stacks Dashboard, OpenFarm.ing, Dakine, and desktop and mobile apps.'
 const activeNav = 'apps'
 const pagePath = '/apps'
 
 const sections = [
   { id: 'hq', label: 'HQ Suite', items: hqApps },
-  { id: 'mac', label: 'Mac apps', items: macApps },
+  { id: 'mac', label: 'Desktop apps', items: macApps },
   { id: 'web', label: 'Web and mobile apps', items: webApps },
   { id: 'dev', label: 'Developer tools', items: devApps },
 ]
@@ -24,7 +24,7 @@ const totalCount = allApps.length
 @section('content')
   <h1 class="page-title">Apps.</h1>
   <p class="page-lead">
-    {{ totalCount }} apps we build for the Mac, for the web, and for teams shipping software.
+    {{ totalCount }} apps we build for desktop, mobile, the web, and teams shipping software.
     Most of them are open source and run on <a href="/stacks">Stacks</a> and <a href="https://github.com/craft-native/craft">Craft</a>.
   </p>
 
